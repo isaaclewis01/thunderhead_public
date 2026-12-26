@@ -18,7 +18,9 @@ No claim to perfection. Just an invitation to explore what is possible.
 
 ## Status
 
-**v0.1.0: Project genesis.** This public repository currently contains project documentation and planning, not a working application. It is separate from any private Thunderhead instance.
+**v0.2.0-dev: Public prototype (architecture branch).** This branch contains a runnable Python CLI with eight selectable fictional personas, optional local Ollama inference, and opt-in SQLite notes. It is separate from any private Thunderhead instance. The default demo is deterministic and does not perform AI inference.
+
+See [the prototype guide](docs/PROTOTYPE.md) for setup, testing, privacy boundaries, and planned extensions. Run `python -m thunderhead` from the repository root.
 
 ## Principles
 
