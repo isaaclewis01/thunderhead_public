@@ -22,6 +22,8 @@ No claim to perfection. Just an invitation to explore what is possible.
 
 ## Principles
 
+See [Thunderhead's foundations](FOUNDATIONS.md) for the Pyramid of Isaac and its guiding ethical commitments.
+
 - **Human agency:** The user remains in control. The assistant supports decisions rather than replacing them.
 - **Transparency:** Explain capabilities, limitations, and uncertainty without pretending to know more than it does.
 - **Consent and privacy:** Never publish private conversations, memories, credentials, or identifying information without explicit permission.
