@@ -10,17 +10,18 @@
 
 ## v0.2.0: Minimal prototype
 
-- [ ] Define a simple local text-chat interface
-- [ ] Select a model backend through an explicit configuration file
-- [ ] Create repeatable local setup instructions
-- [ ] Add basic unit tests and CI
+- [x] Define a simple local text-chat interface (architecture branch)
+- [x] Select a model backend through an explicit configuration file (demo default; optional loopback Ollama)
+- [x] Create repeatable local setup instructions
+- [x] Add basic offline unit tests
+- [ ] Configure CI and validate a live local model
 
 ## v0.3.0: Memory controls
 
-- [ ] Design opt-in local memory storage
-- [ ] Support inspect, edit, export, and delete
-- [ ] Separate fictional canon from personal facts
-- [ ] Add privacy regression tests
+- [x] Design opt-in local memory storage (prototype)
+- [x] Support inspect, edit, export, and delete (explicit commands)
+- [x] Separate fiction, facts, and research notes into namespaces
+- [ ] Expand privacy regression tests and add an explicit retrieval approval flow
 
 ## v0.4.0: Tools and safety
 
@@ -28,4 +29,4 @@
 - [ ] Define audit logging and secret-handling practices
 - [ ] Evaluate grounded responses and refusal behavior
 
-These are proposals, not claims of implemented functionality.
+Completed items in the architecture branch are prototype-level implementations; pending items are proposals. Live-model evaluation, CI, packaging, and licensing are still pending.
