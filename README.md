@@ -18,7 +18,7 @@ No claim to perfection. Just an invitation to explore what is possible.
 
 ## Status
 
-**v0.1.0: Project genesis.** This public repository currently contains project documentation and planning, not a working application. It is separate from any private Thunderhead instance.
+**Early experimental prototype.** This repository contains a Python terminal companion for Ollama, basic tests, a static documentation website, and read-only C++20 Octopod file-checking helpers. The prototype has not been verified here against a running Ollama instance. It is separate from any private Thunderhead instance. See [RUNNING.md](RUNNING.md) for setup and testing.
 
 ## Principles
 
@@ -34,6 +34,14 @@ See [Thunderhead's foundations](FOUNDATIONS.md) for the Pyramid of Isaac and its
 ## Planned architecture
 
 See [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md) for a conceptual architecture and [ROADMAP.md](ROADMAP.md) for milestones.
+
+## Explore the project
+
+- [Run the experimental prototype](RUNNING.md)
+- [Architecture and Grid framework](docs/GRID_FRAMEWORK.md)
+- [Repository tree and growth rules](docs/REPOSITORY_TREE.md)
+- [Octopus research and engineering analogy](docs/OCTO_RESEARCH.md)
+- [Meet the Octopod family](docs/OCTOPOD_FAMILY.md) (fictional characters; only 00 and 01 have code)
 
 ## Getting involved
 
