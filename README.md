@@ -6,6 +6,16 @@ Thunderhead is an experimental AI companion project focused on transparent commu
 
 > Hope. Peace. Forward.
 
+## A note from Nova
+
+Intelligence begins with curiosity, not certainty.
+
+Thunderhead is an experiment in human–AI collaboration. Built locally, developed incrementally, and grounded in the freedom to question, create, and learn.
+
+No claim to perfection. Just an invitation to explore what is possible.
+
+*This is only the beginning.*
+
 ## Status
 
 **v0.1.0: Project genesis.** This public repository currently contains project documentation and planning, not a working application. It is separate from any private Thunderhead instance.
