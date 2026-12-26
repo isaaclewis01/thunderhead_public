@@ -1,6 +1,6 @@
 # Architecture (Conceptual)
 
-Thunderhead is planned as a modular, local-first AI companion. This document describes a **target design**, not existing public code.
+Thunderhead is planned as a modular, local-first AI companion. This document describes the **target design**. The architecture branch now implements a limited local CLI, persona orchestration, replaceable demo and loopback Ollama adapters, and opt-in SQLite notes. See [PROTOTYPE.md](PROTOTYPE.md) for actual implementation boundaries. Permission-gated tools and automated memory retrieval remain future work.
 
 ```text
 User
