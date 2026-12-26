@@ -1,0 +1,23 @@
+name: First Signal build
+on:
+  push:
+    branches: [first-signal]
+    paths:
+      - 'games/first-signal/**'
+      - '.github/workflows/first-signal.yml'
+permissions:
+  contents: read
+jobs:
+  build-and-test:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    defaults:
+      run:
+        working-directory: games/first-signal
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: '8.0.x'
+      - run: dotnet build Demo/FirstSignal.Demo.csproj --configuration Release
+      - run: dotnet run --project Tests/FirstSignal.Tests.csproj --configuration Release
