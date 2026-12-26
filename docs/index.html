@@ -1,0 +1,24 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="Thunderhead: an open-source, local-first AI companion engineering project.">
+<meta name="theme-color" content="#0a100d">
+<title>Thunderhead | Engineering an AI Companion</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="bar"><a class="brand" href="./">◈ THUNDERHEAD<span class="cursor">_</span></a><nav aria-label="Main navigation"><a href="#architecture">Architecture</a><a href="#principles">Principles</a><a href="#roadmap">Roadmap</a><a href="https://github.com/isaaclewis01/thunderhead_public">GitHub ↗</a></nav></header>
+<main id="main">
+<section class="hero"><p class="eyebrow">OPEN SOURCE EXPERIMENT / LOCAL-FIRST AI</p><h1>Build intelligence.<br><em>Keep humans in control.</em></h1><p class="lead">Thunderhead is an experimental AI companion focused on modular architecture, transparent behavior, responsible memory, and user agency.</p><div class="actions"><a class="button" href="https://github.com/isaaclewis01/thunderhead_public">Explore repository ↗</a><a class="button secondary" href="https://github.com/isaaclewis01/thunderhead_public/blob/main/RUNNING.md">Run locally</a></div><p class="status"><span class="dot"></span> v0.2.0 prototype published · documentation in progress</p></section>
+<section id="architecture"><p class="eyebrow">01 / SYSTEM DESIGN</p><h2>Small pieces. Clear boundaries.</h2><div class="grid"><article><h3>Conversation interface</h3><p>A minimal terminal chat with in-session context and predictable commands.</p></article><article><h3>Model adapter</h3><p>Connects to Ollama with a configurable model and server endpoint.</p></article><article><h3>Identity layer</h3><p>Plain-text communication principles that can be inspected and revised.</p></article><article><h3>Future memory</h3><p>Opt-in local storage with review, export, and deletion controls. Not yet implemented.</p></article></div><p><a href="https://github.com/isaaclewis01/thunderhead_public/blob/main/docs/ARCHITECTURE.md">Read architecture notes ↗</a></p></section>
+<section id="principles"><p class="eyebrow">02 / DESIGN PRINCIPLES</p><h2>Useful. Grounded. Accountable.</h2><div class="grid"><article><h3>Human agency</h3><p>The user directs the system. Significant actions require permission.</p></article><article><h3>Privacy</h3><p>No personal memories, private conversations, or secrets in the public repository.</p></article><article><h3>Transparency</h3><p>Clearly separate implemented features, future plans, uncertainty, and fiction.</p></article><article><h3>Safety</h3><p>Design for consent, reviewability, and bounded access to tools.</p></article></div><p><a href="https://github.com/isaaclewis01/thunderhead_public/blob/main/docs/PRINCIPLES.md">Read all principles ↗</a></p></section>
+<section id="roadmap"><p class="eyebrow">03 / DEVELOPMENT</p><h2>Ship the foundation first.</h2><ol class="timeline"><li><strong>v0.1.0 / Genesis</strong><span>Public repository and core documentation.</span></li><li><strong>v0.2.0 / First Breath</strong><span>Terminal prototype committed. Local integration testing pending.</span></li><li><strong>v0.3.0 / Memory Design</strong><span>Plan user-controlled local memory and clear data boundaries.</span></li></ol><p><a href="https://github.com/isaaclewis01/thunderhead_public/blob/main/ROADMAP.md">Full roadmap ↗</a></p></section>
+<section class="footer-note"><p>Hope. Peace. Forward.</p><small>Made for builders who ask one more question.</small></section>
+</main>
+<footer>THUNDERHEAD / PUBLIC DOCUMENTATION <button id="signal" aria-label="Inspect system signal" title="Inspect signal">◇</button></footer>
+<dialog id="terminal" aria-label="Hidden terminal"><div class="terminal-head"><strong>THUNDERHEAD // DIAGNOSTIC CONSOLE</strong><button id="close" aria-label="Close terminal">×</button></div><div id="output" class="output" aria-live="polite">Signal acquired. Type help to begin.</div><form id="command"><label for="cmd">&gt;</label><input id="cmd" autocomplete="off" spellcheck="false" aria-label="Terminal command"><button type="submit">ENTER</button></form></dialog>
+<script src="site.js"></script>
+<!-- ARCHIVE NOTE: The sixth door was never locked. -->
+</body></html>
