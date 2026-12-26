@@ -20,8 +20,14 @@
     whoami: "THUNDERHEAD. A software project, not an oracle. Humans remain in control.",
     status: "PUBLIC DOCUMENTATION: ONLINE\nLOCAL PROTOTYPE: UNVERIFIED\nHIDDEN ARCHIVE: FICTIONAL",
     cosmos: "ARCHIVE INDEX: 006\nThe sixth door was never locked.",
-    six: "Six fragments. One question. What will you build?",
-    forward: "Hope. Peace. Forward."
+    forward: "Hope. Peace. Forward.",
+    octopus: "OCTOPOD ARCHIVE // 8 arms, 3 hearts, one extremely curious mind.\\nPIP: I have already pressed the button.",
+    ghosttree: "ROOT 001 // Nature. Science. Reality. Ground.\\nSomewhere in the Lost River, a quiet tree keeps growing.",
+    portal: "TEST CHAMBER // The cake is still under review.\\nReminder: momentum is conserved.",
+    fibonacci: "1 1 2 3 5 8 13 21 34 55 89\\nNature doesn't need a straight line to find its way.",
+    kronos: "KRONOS // LOCAL SYSTEM\\nThe real companion lives on the captain's machine. This terminal is only a public easter egg.",
+    lightcycle: "ARCADE LINK // /games/lightcycle/\\nTwo riders enter the Grid. The walls keep score.",
+    six: "Six fragments. One question. What will you build?\\nTry looking beneath the roots."
   };
   form.addEventListener("submit", event => {
     event.preventDefault();
