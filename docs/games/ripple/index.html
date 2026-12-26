@@ -1,0 +1,40 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Ripple 001 | Thunderhead Lab</title>
+<style>
+:root{color-scheme:dark;font-family:system-ui,sans-serif;background:#06110e;color:#dfffee}*{box-sizing:border-box}
+body{margin:0;min-height:100vh;background:radial-gradient(ellipse at top,#17463b,#06110e 70%);display:grid;place-items:center}
+main{width:min(96vw,950px);padding:18px}a{color:#8affca}h1{letter-spacing:.1em;color:#86ffc2;margin:.4em 0}
+p{color:#b7d7c8;line-height:1.5}canvas{display:block;width:100%;aspect-ratio:1.65;background:#031410;border:2px solid #55dba5;border-radius:8px;touch-action:none;box-shadow:0 0 32px #19dc9a30}
+.controls{display:flex;flex-wrap:wrap;gap:9px;margin:14px 0}button{font:inherit;padding:10px 14px;border:1px solid #6ce6b5;background:#174737;color:#eafff5;border-radius:8px;cursor:pointer}button:focus-visible,a:focus-visible{outline:3px solid white;outline-offset:2px}
+small{color:#9bbfae}#status{color:#92ffcc}
+</style></head><body><main>
+<a href="../../">← Thunderhead</a><h1>RIPPLE 001</h1>
+<p>🐙 Pip's wave laboratory. Tap or drag across the pond to disturb the surface. Waves travel, overlap, and reflect from the edges. Sol says: observe before you decorate.</p>
+<canvas id="pond" width="825" height="500" aria-label="Interactive ripple pond. Click or drag to create waves."></canvas>
+<div class="controls"><button id="drop">Drop a pebble</button><button id="rain">Rain: Off</button><button id="pause">Pause</button><button id="reset">Clear pond</button></div>
+<p id="status" role="status">READY // Tap the water</p><small>Simulation: discrete 2D wave equation with damped reflective boundaries. Stylized visualization, not a fluid dynamics model. Motion respects reduced-motion settings.</small>
+<script>
+'use strict';
+const canvas=document.querySelector('#pond'),ctx=canvas.getContext('2d');
+const W=165,H=100,N=W*H;let previous=new Float32Array(N),current=new Float32Array(N),next=new Float32Array(N);
+const pixels=document.createElement('canvas');pixels.width=W;pixels.height=H;const pctx=pixels.getContext('2d'),frame=pctx.createImageData(W,H);
+let paused=matchMedia('(prefers-reduced-motion: reduce)').matches,rain=false,frames=0,down=false;
+const C2=.24,damping=.997;
+function splash(x,y,strength=1){const cx=Math.max(2,Math.min(W-3,Math.floor(x))),cy=Math.max(2,Math.min(H-3,Math.floor(y)));
+for(let dy=-3;dy<=3;dy++)for(let dx=-3;dx<=3;dx++){const r2=dx*dx+dy*dy;if(r2<=9)current[(cy+dy)*W+cx]+=strength*Math.exp(-r2/3)}}
+function step(){for(let y=1;y<H-1;y++)for(let x=1;x<W-1;x++){const i=y*W+x;next[i]=(2*current[i]-previous[i]+C2*(current[i-1]+current[i+1]+current[i-W]+current[i+W]-4*current[i]))*damping}
+for(let x=0;x<W;x++){next[x]=next[W+x]*.96;next[(H-1)*W+x]=next[(H-2)*W+x]*.96}
+for(let y=0;y<H;y++){next[y*W]=next[y*W+1]*.96;next[y*W+W-1]=next[y*W+W-2]*.96}
+[previous,current,next]=[current,next,previous]}
+function draw(){const d=frame.data;for(let i=0;i<N;i++){const a=Math.tanh(current[i]*1.4),v=Math.max(-1,Math.min(1,a));const j=i*4;d[j]=Math.round(5+Math.max(0,v)*60);d[j+1]=Math.round(35+(v+1)*63);d[j+2]=Math.round(30+(v+1)*60);d[j+3]=255}
+pctx.putImageData(frame,0,0);ctx.imageSmoothingEnabled=true;ctx.drawImage(pixels,0,0,canvas.width,canvas.height)}
+function loop(){if(!paused){step();step();frames++;if(rain&&frames%16===0)splash(Math.random()*W,Math.random()*H,.7)}draw();requestAnimationFrame(loop)}
+function point(e){const r=canvas.getBoundingClientRect();splash((e.clientX-r.left)/r.width*W,(e.clientY-r.top)/r.height*H,1.2)}
+canvas.addEventListener('pointerdown',e=>{down=true;canvas.setPointerCapture(e.pointerId);point(e)});canvas.addEventListener('pointermove',e=>{if(down)point(e)});canvas.addEventListener('pointerup',()=>down=false);canvas.addEventListener('pointercancel',()=>down=false);
+const status=document.querySelector('#status');document.querySelector('#drop').onclick=()=>{splash(W/2,H/2,2);status.textContent='PEBBLE DEPLOYED // Watch the rings'};
+document.querySelector('#rain').onclick=e=>{rain=!rain;e.target.textContent='Rain: '+(rain?'On':'Off');status.textContent=rain?'RAIN ENABLED // Interference incoming':'RAIN DISABLED'};
+document.querySelector('#pause').onclick=e=>{paused=!paused;e.target.textContent=paused?'Resume':'Pause';status.textContent=paused?'SIMULATION PAUSED':'SIMULATION RUNNING'};
+document.querySelector('#reset').onclick=()=>{previous.fill(0);current.fill(0);next.fill(0);status.textContent='POND CLEARED'};
+draw();requestAnimationFrame(loop);
+</script></main></body></html>
