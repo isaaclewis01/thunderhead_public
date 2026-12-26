@@ -1,0 +1,104 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Lightcycle | Thunderhead Arcade</title>
+<style>
+:root{color-scheme:dark;font-family:system-ui,sans-serif;background:#06110e;color:#e6fff4}
+*{box-sizing:border-box}body{margin:0;min-height:100vh;display:grid;place-items:center;background:radial-gradient(ellipse at top,#123c32,#06110e 70%)}
+main{width:min(96vw,760px);padding:20px}h1{font-size:clamp(1.8rem,5vw,3rem);letter-spacing:.12em;margin:.3em 0;color:#7affbf}
+p{color:#b8d5c8;line-height:1.5}.hud{display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px;margin:12px 0;font-weight:700}
+canvas{display:block;width:100%;aspect-ratio:1.6;border:2px solid #4cdbad;box-shadow:0 0 30px #1be49d33;background:#06110e;touch-action:none}
+.controls{display:flex;gap:8px;flex-wrap:wrap;margin:16px 0}button{border:1px solid #66dfb3;border-radius:8px;background:#123e32;color:#e6fff4;padding:12px 16px;font:inherit;cursor:pointer;min-height:44px}
+button:focus-visible,a:focus-visible{outline:3px solid #fff;outline-offset:3px}button:hover{background:#195c49}
+.pad{display:grid;grid-template-columns:repeat(3,58px);gap:6px;justify-content:center;margin:16px auto}.pad button{padding:10px}.pad .up{grid-column:2}.pad .left{grid-column:1;grid-row:2}.pad .down{grid-column:2;grid-row:2}.pad .right{grid-column:3;grid-row:2}
+small{color:#9dc6b3}a{color:#86ffd0}@media(min-width:680px){.pad{display:none}}@media(prefers-reduced-motion:reduce){*{scroll-behavior:auto}}
+</style></head>
+<body><main>
+<a href="../../">← Thunderhead</a>
+<h1>LIGHTCYCLE</h1>
+<p>Original grid-survival arcade prototype. You are cyan; the computer rides green. Avoid walls and trails. Last rider standing wins.</p>
+<div class="hud"><span id="score">NEO 0 · GRID 0</span><span id="status" role="status" aria-live="polite">Ready. Press Start.</span></div>
+<canvas id="arena" width="720" height="450" aria-label="Lightcycle arena. Use arrow keys or WASD to steer, space to pause."></canvas>
+<div class="controls"><button id="start">Start / Restart</button><button id="pause">Pause / Resume</button><button id="speed">Speed: Normal</button></div>
+<div class="pad" aria-label="Touch direction controls"><button class="up" data-dir="up" aria-label="Up">↑</button><button class="left" data-dir="left" aria-label="Left">←</button><button class="down" data-dir="down" aria-label="Down">↓</button><button class="right" data-dir="right" aria-label="Right">→</button></div>
+<small>Keyboard: arrows / WASD to steer · Space to pause · Enter to restart. Runs entirely in your browser, with no account or network gameplay.</small>
+<script>
+'use strict';
+const canvas=document.querySelector('#arena'),ctx=canvas.getContext('2d');
+const cols=48,rows=30,cell=15;
+const dirs={up:[0,-1],right:[1,0],down:[0,1],left:[-1,0]};
+const names=['up','right','down','left'];
+let board,player,bot,timer=null,paused=false,running=false,turn=0,scores=[0,0],delay=105;
+const status=document.querySelector('#status'),score=document.querySelector('#score');
+function setStatus(s){status.textContent=s}
+function updateScore(){score.textContent='NEO '+scores[0]+' · GRID '+scores[1]}
+function makeRider(x,y,dir,color){return{x,y,dir,next:dir,color,alive:true}}
+function reset(){
+ clearInterval(timer);timer=null;board=new Uint8Array(cols*rows);turn=0;paused=false;running=true;
+ player=makeRider(10,15,'right','#63e6ff');bot=makeRider(37,15,'left','#74ffab');
+ board[player.y*cols+player.x]=1;board[bot.y*cols+bot.x]=2;
+ setStatus('Riding');draw();timer=setInterval(tick,delay);
+}
+function isBlocked(x,y){return x<0||y<0||x>=cols||y>=rows||board[y*cols+x]!==0}
+function nextPos(r,dir=r.dir){const [dx,dy]=dirs[dir];return{x:r.x+dx,y:r.y+dy}}
+function chooseBot(){
+ const ahead=nextPos(bot);if(!isBlocked(ahead.x,ahead.y)&&Math.random()>.09)return;
+ const options=names.filter(d=>d!==names[(names.indexOf(bot.dir)+2)%4]).map(d=>{
+  let p=nextPos(bot,d),space=0;
+  while(!isBlocked(p.x,p.y)&&space<12){space++;const [dx,dy]=dirs[d];p={x:p.x+dx,y:p.y+dy}}
+  return{d,space};
+ }).filter(o=>o.space>0).sort((a,b)=>b.space-a.space);
+ if(options.length)bot.next=options[0].d;
+}
+function tick(){
+ if(!running||paused)return;
+ chooseBot();
+ for(const r of [player,bot])r.dir=r.next;
+ const a=nextPos(player),b=nextPos(bot);
+ const collide=a.x===b.x&&a.y===b.y;
+ const pa=isBlocked(a.x,a.y)||collide,pb=isBlocked(b.x,b.y)||collide;
+ if(!pa){player.x=a.x;player.y=a.y;board[a.y*cols+a.x]=1}else player.alive=false;
+ if(!pb){bot.x=b.x;bot.y=b.y;board[b.y*cols+b.x]=2}else bot.alive=false;
+ draw();turn++;
+ if(pa||pb){
+  running=false;clearInterval(timer);timer=null;
+  if(pa&&pb)setStatus('Draw. Press Start to ride again.');
+  else if(pa){scores[1]++;setStatus('Grid wins. Press Start to retry.')}
+  else{scores[0]++;setStatus('Neo wins! Press Start to ride again.')}
+  updateScore();
+ }
+}
+function draw(){
+ ctx.fillStyle='#06110e';ctx.fillRect(0,0,720,450);
+ ctx.strokeStyle='#12362c';ctx.lineWidth=.5;
+ for(let x=0;x<=cols;x++){ctx.beginPath();ctx.moveTo(x*cell,0);ctx.lineTo(x*cell,450);ctx.stroke()}
+ for(let y=0;y<=rows;y++){ctx.beginPath();ctx.moveTo(0,y*cell);ctx.lineTo(720,y*cell);ctx.stroke()}
+ for(let i=0;i<board.length;i++)if(board[i]){
+  ctx.fillStyle=board[i]===1?'#267f95':'#27834f';ctx.fillRect((i%cols)*cell+1,Math.floor(i/cols)*cell+1,cell-2,cell-2);
+ }
+ for(const r of [player,bot])if(r.alive){ctx.fillStyle=r.color;ctx.fillRect(r.x*cell+1,r.y*cell+1,cell-2,cell-2)}
+}
+function steer(d){
+ if(!running||paused)return;
+ const reverse=names[(names.indexOf(player.dir)+2)%4];
+ if(d!==reverse)player.next=d;
+}
+function pause(){
+ if(!running)return;
+ paused=!paused;setStatus(paused?'Paused':'Riding');
+}
+document.querySelector('#start').addEventListener('click',reset);
+document.querySelector('#pause').addEventListener('click',pause);
+document.querySelector('#speed').addEventListener('click',e=>{
+ delay=delay===105?70:delay===70?150:105;
+ e.currentTarget.textContent='Speed: '+(delay===105?'Normal':delay===70?'Fast':'Relaxed');
+ if(running){clearInterval(timer);timer=setInterval(tick,delay)}
+});
+document.querySelectorAll('[data-dir]').forEach(b=>b.addEventListener('click',()=>steer(b.dataset.dir)));
+document.addEventListener('keydown',e=>{
+ const keys={ArrowUp:'up',ArrowRight:'right',ArrowDown:'down',ArrowLeft:'left',w:'up',d:'right',s:'down',a:'left'};
+ if(keys[e.key]){e.preventDefault();steer(keys[e.key])}
+ else if(e.code==='Space'){e.preventDefault();pause()}
+ else if(e.key==='Enter'){reset()}
+});
+board=new Uint8Array(cols*rows);player=makeRider(10,15,'right','#63e6ff');bot=makeRider(37,15,'left','#74ffab');draw();
+</script></main></body></html>
