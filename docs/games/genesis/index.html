@@ -1,0 +1,29 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Genesis 001 | Ocean of Life</title>
+<style>:root{color-scheme:dark;font-family:system-ui,sans-serif;background:#03100f;color:#e2fff3}*{box-sizing:border-box}body{margin:0;min-height:100vh;background:radial-gradient(ellipse at 50% 0,#0c3b3c,#03100f 72%);display:grid;place-items:center}main{width:min(96vw,1000px);padding:20px}h1{letter-spacing:.12em;color:#7bffd0;margin:.35em 0}p{color:#b1d4cd;line-height:1.5}a{color:#8efbd7}canvas{width:100%;height:auto;display:block;touch-action:none;border:1px solid #44caa6;border-radius:8px;box-shadow:0 0 32px #2bffbf22;background:#03171b;image-rendering:pixelated}.controls{display:flex;gap:8px;flex-wrap:wrap;margin:14px 0}button{font:inherit;padding:10px 13px;border:1px solid #5bd8b4;background:#10433d;color:#e4fff5;border-radius:7px;cursor:pointer}button:focus-visible,a:focus-visible{outline:3px solid white;outline-offset:2px}small{color:#96c5b8}#stats{font-variant-numeric:tabular-nums;color:#89ffd0}</style></head>
+<body><main><a href="../../">← Thunderhead</a><h1>GENESIS 001 // OCEAN OF LIFE</h1><p>Conway's Game of Life, beneath a bioluminescent sea. Tap or drag to seed living cells. Watch simple local rules create complex patterns. No organisms are conscious; this is a cellular automaton.</p>
+<canvas id="sea" width="900" height="540" aria-label="Interactive Conway Game of Life grid. Tap or drag to draw living cells."></canvas>
+<div class="controls"><button id="play">Pause</button><button id="step">Step</button><button id="random">Seed ocean</button><button id="glider">Place glider</button><button id="clear">Clear</button><button id="speed">Speed: 8/s</button></div>
+<p id="stats" role="status">Generation 0 · Population 0</p><small>Newton's laboratory note: this is Conway's mathematical rule set, not Newtonian motion. Each live cell survives with 2 or 3 neighbors; a dead cell is born with exactly 3. Edges wrap around the grid. Click to toggle cells; drag to paint.</small>
+<script>
+'use strict';
+const canvas=document.querySelector('#sea'),ctx=canvas.getContext('2d'),cols=100,rows=60,size=9,n=cols*rows;
+let cells=new Uint8Array(n),next=new Uint8Array(n),ages=new Uint16Array(n),generation=0,running=!matchMedia('(prefers-reduced-motion: reduce)').matches,speed=8,acc=0,last=0,painting=false,paintValue=1;
+const index=(x,y)=>((y+rows)%rows)*cols+(x+cols)%cols;
+function seed(x,y){cells[index(x,y)]=1;ages[index(x,y)]=1}
+function pattern(x,y){[[1,0],[2,1],[0,2],[1,2],[2,2]].forEach(([dx,dy])=>seed(x+dx,y+dy))}
+function advance(){for(let y=0;y<rows;y++)for(let x=0;x<cols;x++){let k=index(x,y),count=0;for(let dy=-1;dy<=1;dy++)for(let dx=-1;dx<=1;dx++)if(dx||dy)count+=cells[index(x+dx,y+dy)];next[k]=cells[k]?(count===2||count===3?1:0):(count===3?1:0)}[cells,next]=[next,cells];for(let i=0;i<n;i++)ages[i]=cells[i]?Math.min(65535,ages[i]+1):0;generation++}
+function render(){ctx.fillStyle='#03171b';ctx.fillRect(0,0,900,540);let population=0;for(let y=0;y<rows;y++)for(let x=0;x<cols;x++){let k=index(x,y);if(!cells[k])continue;population++;const age=ages[k],glow=Math.min(1,age/24);ctx.fillStyle='rgb('+Math.round(42+glow*40)+','+Math.round(195+glow*50)+','+Math.round(160+glow*75)+')';ctx.fillRect(x*size+1,y*size+1,size-2,size-2)}document.querySelector('#stats').textContent='Generation '+generation+' · Population '+population}
+function loop(t){if(last===0)last=t;let delta=Math.min(100,t-last);last=t;if(running){acc+=delta;let count=0;while(acc>=1000/speed&&count<5){advance();acc-=1000/speed;count++}}render();requestAnimationFrame(loop)}
+function pos(e){const r=canvas.getBoundingClientRect();return[Math.max(0,Math.min(cols-1,Math.floor((e.clientX-r.left)/r.width*cols))),Math.max(0,Math.min(rows-1,Math.floor((e.clientY-r.top)/r.height*rows)))]}
+canvas.addEventListener('pointerdown',e=>{painting=true;canvas.setPointerCapture(e.pointerId);const [x,y]=pos(e);paintValue=cells[index(x,y)]?0:1;cells[index(x,y)]=paintValue;ages[index(x,y)]=paintValue});
+canvas.addEventListener('pointermove',e=>{if(!painting)return;const [x,y]=pos(e);cells[index(x,y)]=paintValue;ages[index(x,y)]=paintValue});
+canvas.addEventListener('pointerup',()=>painting=false);canvas.addEventListener('pointercancel',()=>painting=false);
+const play=document.querySelector('#play');function setRun(value){running=value;play.textContent=running?'Pause':'Play';acc=0}
+play.onclick=()=>setRun(!running);document.querySelector('#step').onclick=()=>{setRun(false);advance();render()};
+document.querySelector('#random').onclick=()=>{cells.fill(0);ages.fill(0);generation=0;for(let i=0;i<n;i++)if(Math.random()<.21)seed(i%cols,Math.floor(i/cols))};
+document.querySelector('#glider').onclick=()=>pattern(Math.floor(cols/2),Math.floor(rows/2));
+document.querySelector('#clear').onclick=()=>{cells.fill(0);ages.fill(0);generation=0;setRun(false);render()};
+document.querySelector('#speed').onclick=e=>{speed=speed===8?16:speed===16?4:8;e.target.textContent='Speed: '+speed+'/s'};
+pattern(20,20);pattern(60,35);setRun(running);requestAnimationFrame(loop);
+</script></main></body></html>
