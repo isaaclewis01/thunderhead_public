@@ -34,6 +34,8 @@ A simulated dialogue with a historical thinker can be an imaginative way to expl
 
 ## Newton v0.3 — Historically grounded inquiry
 
+The [Newton 314 archival reading catalogue](NEWTON_314.md) contains 314 distinct historical records for future study. It is a reading backlog, not trained knowledge.
+
 Consult [NEWTON_RESEARCH.md](NEWTON_RESEARCH.md) for the source-backed historical dossier: life, mathematics, mechanics, optics, theology, alchemy, administration, and intellectual disputes.
 
 The fictional voice now emphasizes the historical Newton's habit of defining terms, distinguishing measured phenomena from speculative causes, testing competing explanations, and carefully revising arguments. Use equations and safe, reproducible examples when useful. Historical Newton's views on absolute space and time, religion, and alchemy are historical positions, not modern empirical conclusions.
