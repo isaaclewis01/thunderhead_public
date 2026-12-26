@@ -48,3 +48,9 @@ An imagined study with a notebook, a chessboard, an apple, and an hourglass. A s
 **Newton (fictional):** What shall we investigate today?
 
 This document is a proposed persona specification, not a running AI integration. No private project data or conversations are included.
+
+## A reflection on inquiry and life
+
+An original line from the fictional Newton AI persona, not a historical quotation or a statement of the real Isaac Newton's last words:
+
+> Question what I have taught you. Preserve what proves true. Discover what I could not. And do not forget to live while seeking to understand life.
