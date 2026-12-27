@@ -15,14 +15,17 @@ for(const side of [-1,1]){
 // Study 06: soft arm crown and shallow radial web, viewed best from below.
 // The web is a continuous double-sided membrane, not eight disconnected wedges.
 const webVertices=[],webIndices=[],radialSteps=9,aroundSteps=128;
-for(let j=0;j<=radialSteps;j++){const u=j/radialSteps;for(let k=0;k<=aroundSteps;k++){const a=k/aroundSteps*Math.PI*2;const scallop=.08*Math.cos(8*a);const radius=.14+u*(.62+scallop);const y=-.13-.06*u+.11*u*u;webVertices.push(radius*Math.cos(a),y,radius*Math.sin(a)+.06);if(j<radialSteps&&k<aroundSteps){const n=j*(aroundSteps+1)+k;webIndices.push(n,n+aroundSteps+1,n+1,n+1,n+aroundSteps+1,n+aroundSteps+2)}}}
+for(let j=0;j<=radialSteps;j++){const u=j/radialSteps;for(let k=0;k<=aroundSteps;k++){const a=k/aroundSteps*Math.PI*2;const scallop=.08*Math.cos(8*a);const radius=.10+u*(.68+scallop);const y=-.18-.025*u+.075*u*u;webVertices.push(radius*Math.cos(a),y,radius*Math.sin(a)+.06);if(j<radialSteps&&k<aroundSteps){const n=j*(aroundSteps+1)+k;webIndices.push(n,n+aroundSteps+1,n+1,n+1,n+aroundSteps+1,n+aroundSteps+2)}}}
 const webGeo=new THREE.BufferGeometry();webGeo.setAttribute('position',new THREE.Float32BufferAttribute(webVertices,3));webGeo.setIndex(webIndices);webGeo.computeVertexNormals();const webMat=under.clone();webMat.side=THREE.DoubleSide;const web=new THREE.Mesh(webGeo,webMat);pip.add(web);
-// The mouth is ventral, at the meeting point of the arms. The hard beak is mostly recessed.
-ball(pip,0,-.17,.06,.22,.095,.22,skin);
-const mouth=ball(pip,0,-.242,.06,.125,.024,.12,dark);
+// Ventral mouth: a recessed dark opening and two small opposing keratin jaws.
+// Mostly concealed by the web and arm crown, as in living octopuses.
+ball(pip,0,-.195,.06,.25,.105,.25,skin);
+ball(pip,0,-.293,.06,.125,.014,.125,dark);
 const beakMat=mat(0x32251e,.56,.03);
-const upperBeak=new THREE.Mesh(new THREE.ConeGeometry(.07,.15,12),beakMat);upperBeak.rotation.x=Math.PI;upperBeak.position.set(0,-.27,.10);pip.add(upperBeak);
-const lowerBeak=new THREE.Mesh(new THREE.ConeGeometry(.052,.11,12),beakMat);lowerBeak.position.set(0,-.32,.12);pip.add(lowerBeak);
+const upperBeak=new THREE.Mesh(new THREE.ConeGeometry(.064,.12,16),beakMat);
+upperBeak.rotation.z=Math.PI;upperBeak.position.set(0,-.30,.075);pip.add(upperBeak);
+const lowerBeak=new THREE.Mesh(new THREE.ConeGeometry(.052,.10,16),beakMat);
+lowerBeak.position.set(0,-.32,.10);pip.add(lowerBeak);
 const arms=[];for(let i=0;i<8;i++){const angle=i*Math.PI/4;const group=new THREE.Group();group.rotation.y=angle;pip.add(group);ball(group,.49,-.12,.05,.25,.19,.24,i%2?skin:under);
 const pts=[];for(let j=0;j<=24;j++){const t=j/24;pts.push(new THREE.Vector3(.48+1.88*t-.20*Math.pow(t,5),-.12-.38*Math.sin(t*Math.PI)+.33*t*t+.33*Math.pow(t,4)*Math.sin(i*1.3),.13*Math.sin(t*4+i*.6)+.35*Math.pow(t,3)*Math.cos(i*1.6)))}
 const curve=new THREE.CatmullRomCurve3(pts);const rings=34,sides=10,verts=[],normals=[],indices=[];
