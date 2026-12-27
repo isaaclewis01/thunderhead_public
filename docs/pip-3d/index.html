@@ -1,32 +1,36 @@
-<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Pip 3D | Project Cosmos</title><style>html,body{margin:0;height:100%;overflow:hidden;background:#03171e;color:#baffdc;font:16px system-ui}canvas{display:block;width:100%;height:100%;touch-action:none}header{position:absolute;top:12px;left:14px;z-index:2;pointer-events:none}header a{pointer-events:auto;color:#baffdc}h1{font-size:1.2rem;margin:8px 0}small{color:#a2c8c4}.hint{position:absolute;bottom:15px;left:0;right:0;text-align:center;color:#b4d7d0;font-size:.85rem;pointer-events:none}</style></head><body><header><a href="../">← Thunderhead</a><h1>🐙 PIP // STUDY 06</h1><small>Project Cosmos · Arm webbing & beak study · v0.6</small></header><div class="hint">Drag to orbit · Pinch to zoom · Tap to greet Pip</div><script type="module">import * as THREE from 'https://cdn.jsdelivr.net/npm/three@0.164.1/build/three.module.js';const scene=new THREE.Scene();scene.background=new THREE.Color('#03171e');scene.fog=new THREE.FogExp2('#03171e',.035);const camera=new THREE.PerspectiveCamera(43,innerWidth/innerHeight,.1,100);camera.position.set(0,1.8,10);const renderer=new THREE.WebGLRenderer({antialias:true,alpha:false});renderer.setSize(innerWidth,innerHeight);renderer.setPixelRatio(Math.min(devicePixelRatio,2));renderer.outputColorSpace=THREE.SRGBColorSpace;document.body.append(renderer.domElement);scene.add(new THREE.HemisphereLight(0x9cffff,0x12343b,2.3));const key=new THREE.PointLight(0x68ffd4,80,16);key.position.set(-3,5,4);scene.add(key);const rim=new THREE.PointLight(0x8c66ff,75,14);rim.position.set(4,1,-3);scene.add(rim);const pip=new THREE.Group();scene.add(pip);const mat=(color,roughness=.72,metalness=.04,emissive=0x000000,intensity=0)=>new THREE.MeshStandardMaterial({color,roughness,metalness,emissive,emissiveIntensity:intensity});
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Pip 3D | Project Cosmos</title><style>html,body{margin:0;height:100%;overflow:hidden;background:#03171e;color:#baffdc;font:16px system-ui}canvas{display:block;width:100%;height:100%;touch-action:none}header{position:absolute;top:12px;left:14px;z-index:2;pointer-events:none}header a{pointer-events:auto;color:#baffdc}h1{font-size:1.2rem;margin:8px 0}small{color:#a2c8c4}.hint{position:absolute;bottom:15px;left:0;right:0;text-align:center;color:#b4d7d0;font-size:.85rem;pointer-events:none}</style></head><body><header><a href="../">← Thunderhead</a><h1>🐙 PIP // STUDY 07</h1><small>Project Cosmos · Reference-led silhouette · v0.7</small></header><div class="hint">Drag to orbit · Pinch to zoom · Tap to greet Pip</div><script type="module">import * as THREE from 'https://cdn.jsdelivr.net/npm/three@0.164.1/build/three.module.js';const scene=new THREE.Scene();scene.background=new THREE.Color('#03171e');scene.fog=new THREE.FogExp2('#03171e',.035);const camera=new THREE.PerspectiveCamera(43,innerWidth/innerHeight,.1,100);camera.position.set(0,1.8,10);const renderer=new THREE.WebGLRenderer({antialias:true,alpha:false});renderer.setSize(innerWidth,innerHeight);renderer.setPixelRatio(Math.min(devicePixelRatio,2));renderer.outputColorSpace=THREE.SRGBColorSpace;document.body.append(renderer.domElement);scene.add(new THREE.HemisphereLight(0x9cffff,0x12343b,2.3));const key=new THREE.PointLight(0x68ffd4,80,16);key.position.set(-3,5,4);scene.add(key);const rim=new THREE.PointLight(0x8c66ff,75,14);rim.position.set(4,1,-3);scene.add(rim);const pip=new THREE.Group();scene.add(pip);const mat=(color,roughness=.72,metalness=.04,emissive=0x000000,intensity=0)=>new THREE.MeshStandardMaterial({color,roughness,metalness,emissive,emissiveIntensity:intensity});
 const skin=mat(0x453a85,.87,.02,0x111132,.1),under=mat(0x7661a4,.89,.01),sucker=mat(0x9e83bc,.76,.02),metal=mat(0x798c91,.3,.78),rimMat=mat(0x18383d,.38,.58),lens=mat(0x5fd5a2,.18,.32,0x1d995a,.19),iris=mat(0x5c8b77,.53,.05),dark=mat(0x081b25,.3,.05),glow=mat(0x9aff8c,.35,.12,0x3bbd72,.45);
 function ball(parent,x,y,z,sx,sy,sz,m){const o=new THREE.Mesh(new THREE.SphereGeometry(1,40,28),m);o.position.set(x,y,z);o.scale.set(sx,sy,sz);parent.add(o);return o}
 function tube(parent,pts,radius,material,segments=64){const curve=new THREE.CatmullRomCurve3(pts);const mesh=new THREE.Mesh(new THREE.TubeGeometry(curve,segments,radius,10,false),material);parent.add(mesh);return mesh}
-// Study 05: anatomy-only blockout. No eyewear or facial accessories.
-ball(pip,0,1.50,-.27,.87,.77,.78,skin); // mantle
-ball(pip,0,.80,.13,.57,.47,.55,under); // head
-ball(pip,0,.28,.07,.62,.39,.58,skin); // arm crown
+// Study 07: reference-led silhouette. Mantle, narrow neck, head, and arm crown.
+// These are transitional blockout volumes, not a finished watertight sculpt.
+const mantle=ball(pip,0,1.42,-.54,.66,.81,.80,skin);
+mantle.rotation.x=-.24;
+ball(pip,0,.93,-.19,.39,.39,.45,skin); // mantle-to-head neck
+ball(pip,0,.72,.19,.51,.35,.52,under); // lower head
+ball(pip,0,.22,.10,.59,.30,.58,skin); // muscular arm crown
 for(const side of [-1,1]){
-  ball(pip,side*.50,1.00,.21,.22,.22,.21,skin); // raised eye mound
-  ball(pip,side*.64,1.04,.32,.14,.14,.13,iris); // lateral eye
-  ball(pip,side*.73,1.04,.38,.065,.085,.055,dark); // pupil
-  ball(pip,side*.75,1.09,.41,.018,.023,.012,glow); // catchlight
+  ball(pip,side*.40,.90,.25,.22,.23,.21,skin); // raised eye mound
+  ball(pip,side*.52,.93,.34,.13,.135,.12,iris);
+  ball(pip,side*.61,.93,.39,.055,.075,.052,dark);
+  ball(pip,side*.635,.98,.425,.015,.019,.012,glow);
 }
-// Study 06: soft arm crown and shallow radial web, viewed best from below.
-// The web is a continuous double-sided membrane, not eight disconnected wedges.
-const webVertices=[],webIndices=[],radialSteps=9,aroundSteps=128;
-for(let j=0;j<=radialSteps;j++){const u=j/radialSteps;for(let k=0;k<=aroundSteps;k++){const a=k/aroundSteps*Math.PI*2;const scallop=.08*Math.cos(8*a);const radius=.10+u*(.68+scallop);const y=-.18-.025*u+.075*u*u;webVertices.push(radius*Math.cos(a),y,radius*Math.sin(a)+.06);if(j<radialSteps&&k<aroundSteps){const n=j*(aroundSteps+1)+k;webIndices.push(n,n+aroundSteps+1,n+1,n+1,n+aroundSteps+1,n+aroundSteps+2)}}}
-const webGeo=new THREE.BufferGeometry();webGeo.setAttribute('position',new THREE.Float32BufferAttribute(webVertices,3));webGeo.setIndex(webIndices);webGeo.computeVertexNormals();const webMat=under.clone();webMat.side=THREE.DoubleSide;const web=new THREE.Mesh(webGeo,webMat);pip.add(web);
-// Ventral mouth: a recessed dark opening and two small opposing keratin jaws.
-// Mostly concealed by the web and arm crown, as in living octopuses.
-ball(pip,0,-.195,.06,.25,.105,.25,skin);
-ball(pip,0,-.293,.06,.125,.014,.125,dark);
-const beakMat=mat(0x32251e,.56,.03);
-const upperBeak=new THREE.Mesh(new THREE.ConeGeometry(.064,.12,16),beakMat);
-upperBeak.rotation.z=Math.PI;upperBeak.position.set(0,-.30,.075);pip.add(upperBeak);
-const lowerBeak=new THREE.Mesh(new THREE.ConeGeometry(.052,.10,16),beakMat);
-lowerBeak.position.set(0,-.32,.10);pip.add(lowerBeak);
-const arms=[];for(let i=0;i<8;i++){const angle=i*Math.PI/4;const group=new THREE.Group();group.rotation.y=angle;pip.add(group);ball(group,.49,-.12,.05,.25,.19,.24,i%2?skin:under);
+// Subtle webbing follows the eight arm bases, rather than a wide flat disk.
+const webVertices=[],webIndices=[],radialSteps=8,aroundSteps=96;
+for(let j=0;j<=radialSteps;j++){const u=j/radialSteps;for(let k=0;k<=aroundSteps;k++){
+const a=k/aroundSteps*Math.PI*2;
+const between=Math.pow(Math.abs(Math.sin(4*a)),1.8);
+const radius=.15+u*(.38+.13*between);
+const y=-.09-.10*u+.06*u*u;
+webVertices.push(radius*Math.cos(a),y,radius*Math.sin(a)+.09);
+if(j<radialSteps&&k<aroundSteps){const n=j*(aroundSteps+1)+k;webIndices.push(n,n+1,n+aroundSteps+1,n+1,n+aroundSteps+2,n+aroundSteps+1)}
+}}
+const webGeo=new THREE.BufferGeometry();webGeo.setAttribute('position',new THREE.Float32BufferAttribute(webVertices,3));webGeo.setIndex(webIndices);webGeo.computeVertexNormals();
+const webMat=skin.clone();webMat.side=THREE.DoubleSide;pip.add(new THREE.Mesh(webGeo,webMat));
+// Mouth is recessed at the center of the arm crown, not visible from the front.
+ball(pip,0,-.18,.09,.16,.04,.16,under);
+ball(pip,0,-.218,.09,.082,.012,.082,dark);
+const arms=[];for(let i=0;i<8;i++){const angle=i*Math.PI/4;const group=new THREE.Group();group.rotation.y=angle;pip.add(group);ball(group,.48,-.12,.05,.23,.18,.22,skin);
 const pts=[];for(let j=0;j<=24;j++){const t=j/24;pts.push(new THREE.Vector3(.48+1.88*t-.20*Math.pow(t,5),-.12-.38*Math.sin(t*Math.PI)+.33*t*t+.33*Math.pow(t,4)*Math.sin(i*1.3),.13*Math.sin(t*4+i*.6)+.35*Math.pow(t,3)*Math.cos(i*1.6)))}
 const curve=new THREE.CatmullRomCurve3(pts);const rings=34,sides=10,verts=[],normals=[],indices=[];
 for(let j=0;j<=rings;j++){const t=j/rings,p=curve.getPoint(t),tan=curve.getTangent(t).normalize(),n=new THREE.Vector3(0,0,1).cross(tan).normalize(),bin=new THREE.Vector3().crossVectors(tan,n).normalize();const radius=.195*Math.pow(1-t,.78)+.009;for(let k=0;k<=sides;k++){const q=k/sides*Math.PI*2,offset=n.clone().multiplyScalar(Math.cos(q)).addScaledVector(bin,Math.sin(q));verts.push(p.x+offset.x*radius,p.y+offset.y*radius,p.z+offset.z*radius);normals.push(offset.x,offset.y,offset.z);if(j<rings&&k<sides){const v=j*(sides+1)+k;indices.push(v,v+1,v+sides+1,v+1,v+sides+2,v+sides+1)}}}
