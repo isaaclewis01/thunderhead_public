@@ -63,7 +63,7 @@ Source: `docs/pip-3d/index.html`, commit `707ed577`.
 | Approximate geometry metric | Study 10 | Study 11 |
 | --- | ---: | ---: |
 | Triangles | 43,564 | 52,180 |
-| Unique vertices at 4 decimal places | 21,750 | 26,018 (approximate; recheck in viewer) |
+| Unique vertices at 4 decimal places | 21,750 | 26,080 |
 | Boundary edges | 0 | 0 |
 | Non-manifold edges | 55 | 22 |
 | Tiny triangles | 272 | 232 |
