@@ -1,48 +1,105 @@
-<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Pip 3D | Project Cosmos</title><style>html,body{margin:0;height:100%;overflow:hidden;background:#03171e;color:#baffdc;font:16px system-ui}canvas{display:block;width:100%;height:100%;touch-action:none}header{position:absolute;top:12px;left:14px;z-index:2;pointer-events:none}header a{pointer-events:auto;color:#baffdc}h1{font-size:1.2rem;margin:8px 0}small{color:#a2c8c4}.hint{position:absolute;bottom:15px;left:0;right:0;text-align:center;color:#b4d7d0;font-size:.85rem;pointer-events:none}</style></head><body><header><a href="../">← Thunderhead</a><h1>🐙 PIP // STUDY 07</h1><small>Project Cosmos · Reference-led silhouette · v0.7</small></header><div class="hint">Drag to orbit · Pinch to zoom · Tap to greet Pip</div><script type="module">import * as THREE from 'https://cdn.jsdelivr.net/npm/three@0.164.1/build/three.module.js';const scene=new THREE.Scene();scene.background=new THREE.Color('#03171e');scene.fog=new THREE.FogExp2('#03171e',.035);const camera=new THREE.PerspectiveCamera(43,innerWidth/innerHeight,.1,100);camera.position.set(0,1.8,10);const renderer=new THREE.WebGLRenderer({antialias:true,alpha:false});renderer.setSize(innerWidth,innerHeight);renderer.setPixelRatio(Math.min(devicePixelRatio,2));renderer.outputColorSpace=THREE.SRGBColorSpace;document.body.append(renderer.domElement);scene.add(new THREE.HemisphereLight(0x9cffff,0x12343b,2.3));const key=new THREE.PointLight(0x68ffd4,80,16);key.position.set(-3,5,4);scene.add(key);const rim=new THREE.PointLight(0x8c66ff,75,14);rim.position.set(4,1,-3);scene.add(rim);const pip=new THREE.Group();scene.add(pip);const mat=(color,roughness=.72,metalness=.04,emissive=0x000000,intensity=0)=>new THREE.MeshStandardMaterial({color,roughness,metalness,emissive,emissiveIntensity:intensity});
-const skin=mat(0x453a85,.87,.02,0x111132,.1),under=mat(0x7661a4,.89,.01),sucker=mat(0x9e83bc,.76,.02),metal=mat(0x798c91,.3,.78),rimMat=mat(0x18383d,.38,.58),lens=mat(0x5fd5a2,.18,.32,0x1d995a,.19),iris=mat(0x5c8b77,.53,.05),dark=mat(0x081b25,.3,.05),glow=mat(0x9aff8c,.35,.12,0x3bbd72,.45);
-function ball(parent,x,y,z,sx,sy,sz,m){const o=new THREE.Mesh(new THREE.SphereGeometry(1,40,28),m);o.position.set(x,y,z);o.scale.set(sx,sy,sz);parent.add(o);return o}
-function tube(parent,pts,radius,material,segments=64){const curve=new THREE.CatmullRomCurve3(pts);const mesh=new THREE.Mesh(new THREE.TubeGeometry(curve,segments,radius,10,false),material);parent.add(mesh);return mesh}
-// Study 07: reference-led silhouette. Mantle, narrow neck, head, and arm crown.
-// These are transitional blockout volumes, not a finished watertight sculpt.
-const mantle=ball(pip,0,1.42,-.54,.66,.81,.80,skin);
-mantle.rotation.x=-.24;
-ball(pip,0,.93,-.19,.39,.39,.45,skin); // mantle-to-head neck
-ball(pip,0,.72,.19,.51,.35,.52,under); // lower head
-ball(pip,0,.22,.10,.59,.30,.58,skin); // muscular arm crown
-for(const side of [-1,1]){
-  ball(pip,side*.40,.90,.25,.22,.23,.21,skin); // raised eye mound
-  ball(pip,side*.52,.93,.34,.13,.135,.12,iris);
-  ball(pip,side*.61,.93,.39,.055,.075,.052,dark);
-  ball(pip,side*.635,.98,.425,.015,.019,.012,glow);
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Pip 3D | Project Cosmos</title><style>html,body{margin:0;height:100%;overflow:hidden;background:#03171e;color:#baffdc;font:16px system-ui}canvas{display:block;width:100%;height:100%;touch-action:none}header{position:absolute;top:12px;left:14px;z-index:2;pointer-events:none}header a{pointer-events:auto;color:#baffdc}h1{font-size:1.2rem;margin:8px 0}small{color:#a2c8c4}.hint{position:absolute;bottom:15px;left:0;right:0;text-align:center;color:#b4d7d0;font-size:.85rem;pointer-events:none}</style></head><body><header><a href="../">← Thunderhead</a><h1>🐙 PIP // STUDY 08</h1><small>Project Cosmos · Continuous-surface rebuild · v0.8</small></header><div class="hint">Drag to orbit · Pinch to zoom · Silhouette study</div><script type="module">import * as THREE from 'https://cdn.jsdelivr.net/npm/three@0.164.1/build/three.module.js';const scene=new THREE.Scene();scene.background=new THREE.Color('#03171e');scene.fog=new THREE.FogExp2('#03171e',.035);const camera=new THREE.PerspectiveCamera(43,innerWidth/innerHeight,.1,100);camera.position.set(0,1.8,10);const renderer=new THREE.WebGLRenderer({antialias:true,alpha:false});renderer.setSize(innerWidth,innerHeight);renderer.setPixelRatio(Math.min(devicePixelRatio,2));renderer.outputColorSpace=THREE.SRGBColorSpace;document.body.append(renderer.domElement);scene.add(new THREE.HemisphereLight(0x9cffff,0x12343b,2.3));const key=new THREE.PointLight(0x68ffd4,80,16);key.position.set(-3,5,4);scene.add(key);const rim=new THREE.PointLight(0x8c66ff,75,14);rim.position.set(4,1,-3);scene.add(rim);const pip=new THREE.Group();scene.add(pip);
+/* STUDY 08: one implicit field, extracted as one connected surface.
+   We are deliberately evaluating silhouette without eyes or embellishments. */
+const skin=new THREE.MeshStandardMaterial({color:0x6654a1,roughness:.88,metalness:0,flatShading:false,side:THREE.FrontSide});
+const lobes=[
+  {x:0,y:1.35,z:-.49,rx:.63,ry:.63,rz:.69},
+  {x:0,y:1.02,z:-.16,rx:.41,ry:.41,rz:.49},
+  {x:0,y:.72,z:.14,rx:.47,ry:.30,rz:.44},
+  {x:0,y:.25,z:.10,rx:.51,ry:.27,rz:.52}
+];
+const armSegments=[];
+for(let arm=0;arm<8;arm++){
+  const a=arm*Math.PI/4,ux=Math.cos(a),uz=Math.sin(a),side=arm%2?1:-1;
+  let previous=null;
+  for(let j=0;j<=13;j++){
+    const t=j/13;
+    const distance=.33+2.09*t-.08*t*t;
+    const curl=.26*t*t*Math.sin(a*2.1)+side*.27*t*t*t;
+    const x=distance*ux-curl*uz;
+    const z=.10+distance*uz+curl*ux;
+    const y=.08-.21*Math.sin(t*Math.PI)+.44*t*t*Math.sin(a*1.7+.4)+.18*t*t*t;
+    const point={x,y,z,r:.20*Math.pow(1-t,.9)+.012};
+    if(previous)armSegments.push({a:previous,b:point});
+    previous=point;
+  }
 }
-// Subtle webbing follows the eight arm bases, rather than a wide flat disk.
-const webVertices=[],webIndices=[],radialSteps=8,aroundSteps=96;
-for(let j=0;j<=radialSteps;j++){const u=j/radialSteps;for(let k=0;k<=aroundSteps;k++){
-const a=k/aroundSteps*Math.PI*2;
-const between=Math.pow(Math.abs(Math.sin(4*a)),1.8);
-const radius=.15+u*(.38+.13*between);
-const y=-.09-.10*u+.06*u*u;
-webVertices.push(radius*Math.cos(a),y,radius*Math.sin(a)+.09);
-if(j<radialSteps&&k<aroundSteps){const n=j*(aroundSteps+1)+k;webIndices.push(n,n+1,n+aroundSteps+1,n+1,n+aroundSteps+2,n+aroundSteps+1)}
-}}
-const webGeo=new THREE.BufferGeometry();webGeo.setAttribute('position',new THREE.Float32BufferAttribute(webVertices,3));webGeo.setIndex(webIndices);webGeo.computeVertexNormals();
-const webMat=skin.clone();webMat.side=THREE.DoubleSide;pip.add(new THREE.Mesh(webGeo,webMat));
-// Mouth is recessed at the center of the arm crown, not visible from the front.
-ball(pip,0,-.18,.09,.16,.04,.16,under);
-ball(pip,0,-.218,.09,.082,.012,.082,dark);
-const arms=[];for(let i=0;i<8;i++){const angle=i*Math.PI/4;const group=new THREE.Group();group.rotation.y=angle;pip.add(group);ball(group,.48,-.12,.05,.23,.18,.22,skin);
-const pts=[];for(let j=0;j<=24;j++){const t=j/24;pts.push(new THREE.Vector3(.48+1.88*t-.20*Math.pow(t,5),-.12-.38*Math.sin(t*Math.PI)+.33*t*t+.33*Math.pow(t,4)*Math.sin(i*1.3),.13*Math.sin(t*4+i*.6)+.35*Math.pow(t,3)*Math.cos(i*1.6)))}
-const curve=new THREE.CatmullRomCurve3(pts);const rings=34,sides=10,verts=[],normals=[],indices=[];
-for(let j=0;j<=rings;j++){const t=j/rings,p=curve.getPoint(t),tan=curve.getTangent(t).normalize(),n=new THREE.Vector3(0,0,1).cross(tan).normalize(),bin=new THREE.Vector3().crossVectors(tan,n).normalize();const radius=.195*Math.pow(1-t,.78)+.009;for(let k=0;k<=sides;k++){const q=k/sides*Math.PI*2,offset=n.clone().multiplyScalar(Math.cos(q)).addScaledVector(bin,Math.sin(q));verts.push(p.x+offset.x*radius,p.y+offset.y*radius,p.z+offset.z*radius);normals.push(offset.x,offset.y,offset.z);if(j<rings&&k<sides){const v=j*(sides+1)+k;indices.push(v,v+1,v+sides+1,v+1,v+sides+2,v+sides+1)}}}
-// Cap both ends with correctly oriented triangle fans, avoiding open cross-sections.
-const startCenter=verts.length/3,startPoint=curve.getPoint(0),endCenter=startCenter+1,endPoint=curve.getPoint(1);
-verts.push(startPoint.x,startPoint.y,startPoint.z,endPoint.x,endPoint.y,endPoint.z);
-normals.push(-1,0,0,1,0,0);
-for(let k=0;k<sides;k++){indices.push(startCenter,k,k+1);const last=rings*(sides+1);indices.push(endCenter,last+k+1,last+k)}
-const g=new THREE.BufferGeometry();g.setAttribute('position',new THREE.Float32BufferAttribute(verts,3));g.setAttribute('normal',new THREE.Float32BufferAttribute(normals,3));g.setIndex(indices);const arm=new THREE.Mesh(g,i%2?skin:under);group.add(arm);
-const tip=curve.getPoint(1);ball(group,tip.x,tip.y,tip.z,.013,.013,.013,i%2?skin:under);
-// Two staggered sucker rows, sized to taper with the arm.
-for(let j=2;j<=21;j++){const t=j/24,p=curve.getPoint(t),tan=curve.getTangent(t).normalize();const radius=.195*Math.pow(1-t,.78)+.009;
-for(let side of [-1,1]){const sz=Math.max(.012,radius*.30);const cup=ball(group,p.x,p.y-radius*.82,p.z+side*radius*.42,sz,sz*.38,sz,sucker);cup.rotation.z=Math.atan2(tan.y,tan.x)*.35}}
-arms.push(group)}
-const floor=new THREE.Mesh(new THREE.CircleGeometry(4.3,64),new THREE.MeshBasicMaterial({color:0x0a3c43,transparent:true,opacity:.42}));floor.rotation.x=-Math.PI/2;floor.position.y=-1.1;scene.add(floor);const particles=new THREE.BufferGeometry(),pos=[];for(let i=0;i<220;i++)pos.push((Math.random()-.5)*20,(Math.random()-.5)*13,(Math.random()-.5)*13);particles.setAttribute('position',new THREE.Float32BufferAttribute(pos,3));scene.add(new THREE.Points(particles,new THREE.PointsMaterial({color:0x65ffd6,size:.045,transparent:true,opacity:.65})));let yaw=0,pitch=.05,dist=9,drag=false,lastX=0,lastY=0,wave=0;const active=new Map();renderer.domElement.addEventListener('pointerdown',e=>{renderer.domElement.setPointerCapture(e.pointerId);active.set(e.pointerId,[e.clientX,e.clientY]);drag=false;lastX=e.clientX;lastY=e.clientY});renderer.domElement.addEventListener('pointermove',e=>{if(!active.has(e.pointerId))return;const dx=e.clientX-lastX,dy=e.clientY-lastY;if(Math.abs(dx)+Math.abs(dy)>2)drag=true;if(active.size===1){yaw+=dx*.008;pitch=Math.max(-.6,Math.min(.6,pitch+dy*.006))}lastX=e.clientX;lastY=e.clientY;active.set(e.pointerId,[e.clientX,e.clientY])});renderer.domElement.addEventListener('pointerup',e=>{active.delete(e.pointerId);if(!drag)wave=2});renderer.domElement.addEventListener('pointercancel',e=>active.delete(e.pointerId));renderer.domElement.addEventListener('wheel',e=>{dist=Math.max(5,Math.min(16,dist+e.deltaY*.008))},{passive:true});let pinch=0;renderer.domElement.addEventListener('touchmove',e=>{if(e.touches.length===2){const a=e.touches[0],b=e.touches[1],d=Math.hypot(a.clientX-b.clientX,a.clientY-b.clientY);if(pinch)dist=Math.max(5,Math.min(16,dist+(pinch-d)*.025));pinch=d}else pinch=0},{passive:true});addEventListener('resize',()=>{camera.aspect=innerWidth/innerHeight;camera.updateProjectionMatrix();renderer.setSize(innerWidth,innerHeight)});const clock=new THREE.Clock();function animate(){requestAnimationFrame(animate);const t=clock.getElapsedTime();pip.position.y=Math.sin(t*1.8)*.13;pip.rotation.y=yaw+Math.sin(t*.35)*.12;pip.rotation.x=pitch;arms.forEach((a,i)=>{a.rotation.z=Math.sin(t*.9+i*.8)*.075+(i===1&&wave>0?Math.sin(t*10)*.32*wave:0)});wave=Math.max(0,wave-.012);camera.position.set(0,1.2,dist);camera.lookAt(0,.5,0);renderer.render(scene,camera)}animate();</script></body></html>
+function smoothUnion(a,b,k){const h=Math.max(k-Math.abs(a-b),0)/k;return Math.min(a,b)-h*h*k*.25}
+function ellipsoid(x,y,z,e){
+  const dx=(x-e.x)/e.rx,dy=(y-e.y)/e.ry,dz=(z-e.z)/e.rz;
+  return (Math.hypot(dx,dy,dz)-1)*Math.min(e.rx,e.ry,e.rz);
+}
+function sample(x,y,z){
+  let d=ellipsoid(x,y,z,lobes[0]);
+  for(let i=1;i<lobes.length;i++)d=smoothUnion(d,ellipsoid(x,y,z,lobes[i]),.27);
+  let armDistance=100;
+  for(const segment of armSegments){
+    const a=segment.a,b=segment.b,vx=b.x-a.x,vy=b.y-a.y,vz=b.z-a.z;
+    const length2=vx*vx+vy*vy+vz*vz;
+    const t=Math.max(0,Math.min(1,((x-a.x)*vx+(y-a.y)*vy+(z-a.z)*vz)/length2));
+    const dx=x-a.x-vx*t,dy=y-a.y-vy*t,dz=z-a.z-vz*t;
+    const radius=a.r+(b.r-a.r)*t;
+    const sd=Math.sqrt(dx*dx+dy*dy+dz*dz)-radius;
+    if(sd<armDistance)armDistance=sd;
+  }
+  return smoothUnion(d,armDistance,.24);
+}
+const nx=58,ny=48,nz=58;
+const xmin=-2.9,xmax=2.9,ymin=-.85,ymax=2.25,zmin=-2.9,zmax=2.9;
+const dx=(xmax-xmin)/nx,dy=(ymax-ymin)/ny,dz=(zmax-zmin)/nz;
+const SX=nx+1,SY=ny+1,SZ=nz+1;
+const id=(i,j,k)=>(i*SY+j)*SZ+k;
+const values=new Float32Array(SX*SY*SZ),grads=new Float32Array(values.length*3);
+for(let i=0;i<SX;i++)for(let j=0;j<SY;j++)for(let k=0;k<SZ;k++)
+  values[id(i,j,k)]=sample(xmin+i*dx,ymin+j*dy,zmin+k*dz);
+// Gradient normals are computed on the lattice and interpolated at each extracted vertex.
+for(let i=0;i<SX;i++)for(let j=0;j<SY;j++)for(let k=0;k<SZ;k++){
+  const px=values[id(Math.min(i+1,nx),j,k)],mx=values[id(Math.max(i-1,0),j,k)];
+  const py=values[id(i,Math.min(j+1,ny),k)],my=values[id(i,Math.max(j-1,0),k)];
+  const pz=values[id(i,j,Math.min(k+1,nz))],mz=values[id(i,j,Math.max(k-1,0))];
+  const gx=(px-mx)/(i===0||i===nx?dx:2*dx),gy=(py-my)/(j===0||j===ny?dy:2*dy),gz=(pz-mz)/(k===0||k===nz?dz:2*dz);
+  const len=Math.hypot(gx,gy,gz)||1,q=id(i,j,k)*3;
+  grads[q]=gx/len;grads[q+1]=gy/len;grads[q+2]=gz/len;
+}
+const cubeCorners=[[0,0,0],[1,0,0],[1,1,0],[0,1,0],[0,0,1],[1,0,1],[1,1,1],[0,1,1]];
+const tetrahedra=[[0,5,1,6],[0,1,2,6],[0,2,3,6],[0,3,7,6],[0,7,4,6],[0,4,5,6]];
+const vertices=[],normals=[];
+function crossing(a,b){
+  const t=Math.max(0,Math.min(1,a.v/(a.v-b.v)));
+  let nx=a.n[0]+(b.n[0]-a.n[0])*t,ny=a.n[1]+(b.n[1]-a.n[1])*t,nz=a.n[2]+(b.n[2]-a.n[2])*t;
+  const length=Math.hypot(nx,ny,nz)||1;
+  return {p:[a.p[0]+(b.p[0]-a.p[0])*t,a.p[1]+(b.p[1]-a.p[1])*t,a.p[2]+(b.p[2]-a.p[2])*t],n:[nx/length,ny/length,nz/length]};
+}
+function triangle(a,b,c){
+  const ab=[b.p[0]-a.p[0],b.p[1]-a.p[1],b.p[2]-a.p[2]];
+  const ac=[c.p[0]-a.p[0],c.p[1]-a.p[1],c.p[2]-a.p[2]];
+  const cross=[ab[1]*ac[2]-ab[2]*ac[1],ab[2]*ac[0]-ab[0]*ac[2],ab[0]*ac[1]-ab[1]*ac[0]];
+  const sum=[a.n[0]+b.n[0]+c.n[0],a.n[1]+b.n[1]+c.n[1],a.n[2]+b.n[2]+c.n[2]];
+  if(cross[0]*sum[0]+cross[1]*sum[1]+cross[2]*sum[2]<0){const temp=b;b=c;c=temp}
+  for(const v of [a,b,c]){vertices.push(...v.p);normals.push(...v.n)}
+}
+for(let i=0;i<nx;i++)for(let j=0;j<ny;j++)for(let k=0;k<nz;k++){
+  const corners=cubeCorners.map(([ci,cj,ck])=>{
+    const ii=i+ci,jj=j+cj,kk=k+ck,q=id(ii,jj,kk),g=q*3;
+    return {v:values[q],p:[xmin+ii*dx,ymin+jj*dy,zmin+kk*dz],n:[grads[g],grads[g+1],grads[g+2]]};
+  });
+  if(corners.every(c=>c.v>=0)||corners.every(c=>c.v<0))continue;
+  for(const tet of tetrahedra){
+    const inside=tet.filter(q=>corners[q].v<0),outside=tet.filter(q=>corners[q].v>=0);
+    if(inside.length===0||inside.length===4)continue;
+    const E=(a,b)=>crossing(corners[a],corners[b]);
+    if(inside.length===1){const p=inside[0];triangle(E(p,outside[0]),E(p,outside[1]),E(p,outside[2]))}
+    else if(inside.length===3){const p=outside[0];triangle(E(p,inside[0]),E(p,inside[1]),E(p,inside[2]))}
+    else{const a=inside[0],b=inside[1],c=outside[0],d=outside[1];
+      const p=E(a,c),q=E(a,d),r=E(b,c),t=E(b,d);
+      triangle(p,q,r);triangle(q,t,r);
+    }
+  }
+}
+const meshGeometry=new THREE.BufferGeometry();
+meshGeometry.setAttribute('position',new THREE.Float32BufferAttribute(vertices,3));
+meshGeometry.setAttribute('normal',new THREE.Float32BufferAttribute(normals,3));
+meshGeometry.computeBoundingSphere();
+pip.add(new THREE.Mesh(meshGeometry,skin));
+const arms=[]; // Static silhouette in this anatomy phase; no independent arm rotations.
+const floor=new THREE.Mesh(new THREE.CircleGeometry(4.3,64),new THREE.MeshBasicMaterial({color:0x0a3c43,transparent:true,opacity:.42}));floor.rotation.x=-Math.PI/2;floor.position.y=-1.1;scene.add(floor);const particles=new THREE.BufferGeometry(),pos=[];for(let i=0;i<220;i++)pos.push((Math.random()-.5)*20,(Math.random()-.5)*13,(Math.random()-.5)*13);particles.setAttribute('position',new THREE.Float32BufferAttribute(pos,3));scene.add(new THREE.Points(particles,new THREE.PointsMaterial({color:0x65ffd6,size:.045,transparent:true,opacity:.65})));let yaw=0,pitch=.05,dist=9,drag=false,lastX=0,lastY=0,wave=0;const active=new Map();renderer.domElement.addEventListener('pointerdown',e=>{renderer.domElement.setPointerCapture(e.pointerId);active.set(e.pointerId,[e.clientX,e.clientY]);drag=false;lastX=e.clientX;lastY=e.clientY});renderer.domElement.addEventListener('pointermove',e=>{if(!active.has(e.pointerId))return;const dx=e.clientX-lastX,dy=e.clientY-lastY;if(Math.abs(dx)+Math.abs(dy)>2)drag=true;if(active.size===1){yaw+=dx*.008;pitch=Math.max(-.6,Math.min(.6,pitch+dy*.006))}lastX=e.clientX;lastY=e.clientY;active.set(e.pointerId,[e.clientX,e.clientY])});renderer.domElement.addEventListener('pointerup',e=>{active.delete(e.pointerId);if(!drag)wave=2});renderer.domElement.addEventListener('pointercancel',e=>active.delete(e.pointerId));renderer.domElement.addEventListener('wheel',e=>{dist=Math.max(5,Math.min(16,dist+e.deltaY*.008))},{passive:true});let pinch=0;renderer.domElement.addEventListener('touchmove',e=>{if(e.touches.length===2){const a=e.touches[0],b=e.touches[1],d=Math.hypot(a.clientX-b.clientX,a.clientY-b.clientY);if(pinch)dist=Math.max(5,Math.min(16,dist+(pinch-d)*.025));pinch=d}else pinch=0},{passive:true});addEventListener('resize',()=>{camera.aspect=innerWidth/innerHeight;camera.updateProjectionMatrix();renderer.setSize(innerWidth,innerHeight)});const clock=new THREE.Clock();function animate(){requestAnimationFrame(animate);const t=clock.getElapsedTime();pip.position.y=Math.sin(t*1.8)*.13;pip.rotation.y=yaw+Math.sin(t*.35)*.12;pip.rotation.x=pitch;wave=Math.max(0,wave-.012);camera.position.set(0,1.2,dist);camera.lookAt(0,.5,0);renderer.render(scene,camera)}animate();</script></body></html>
