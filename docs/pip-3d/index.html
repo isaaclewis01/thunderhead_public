@@ -1,50 +1,41 @@
-<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Pip 3D | Project Cosmos</title><style>html,body{margin:0;height:100%;overflow:hidden;background:#03171e;color:#baffdc;font:16px system-ui}canvas{display:block;width:100%;height:100%;touch-action:none}header{position:absolute;top:12px;left:14px;z-index:2;pointer-events:none}header a{pointer-events:auto;color:#baffdc}h1{font-size:1.2rem;margin:8px 0}small{color:#a2c8c4}.hint{position:absolute;bottom:15px;left:0;right:0;text-align:center;color:#b4d7d0;font-size:.85rem;pointer-events:none}</style></head><body><header><a href="../">← Thunderhead</a><h1>🐙 PIP // STUDY 08</h1><small>Project Cosmos · Continuous-surface rebuild · v0.8</small></header><div class="hint">Drag to orbit · Pinch to zoom · Silhouette study</div><script type="module">import * as THREE from 'https://cdn.jsdelivr.net/npm/three@0.164.1/build/three.module.js';const scene=new THREE.Scene();scene.background=new THREE.Color('#03171e');scene.fog=new THREE.FogExp2('#03171e',.035);const camera=new THREE.PerspectiveCamera(43,innerWidth/innerHeight,.1,100);camera.position.set(0,1.8,10);const renderer=new THREE.WebGLRenderer({antialias:true,alpha:false});renderer.setSize(innerWidth,innerHeight);renderer.setPixelRatio(Math.min(devicePixelRatio,2));renderer.outputColorSpace=THREE.SRGBColorSpace;document.body.append(renderer.domElement);scene.add(new THREE.HemisphereLight(0x9cffff,0x12343b,2.3));const key=new THREE.PointLight(0x68ffd4,80,16);key.position.set(-3,5,4);scene.add(key);const rim=new THREE.PointLight(0x8c66ff,75,14);rim.position.set(4,1,-3);scene.add(rim);const pip=new THREE.Group();scene.add(pip);
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Pip 3D | Project Cosmos</title><style>html,body{margin:0;height:100%;overflow:hidden;background:#03171e;color:#baffdc;font:16px system-ui}canvas{display:block;width:100%;height:100%;touch-action:none}header{position:absolute;top:12px;left:14px;z-index:2;pointer-events:none}header a{pointer-events:auto;color:#baffdc}h1{font-size:1.2rem;margin:8px 0}small{color:#a2c8c4}.hint{position:absolute;bottom:15px;left:0;right:0;text-align:center;color:#b4d7d0;font-size:.85rem;pointer-events:none}</style></head><body><header><a href="../">← Thunderhead</a><h1>🐙 PIP // STUDY 09</h1><small>Project Cosmos · Mantle, arm tips & funnel · v0.9</small></header><div class="hint">Drag to orbit · Pinch to zoom · Silhouette study</div><script type="module">import * as THREE from 'https://cdn.jsdelivr.net/npm/three@0.164.1/build/three.module.js';const scene=new THREE.Scene();scene.background=new THREE.Color('#03171e');scene.fog=new THREE.FogExp2('#03171e',.035);const camera=new THREE.PerspectiveCamera(43,innerWidth/innerHeight,.1,100);camera.position.set(0,1.8,10);const renderer=new THREE.WebGLRenderer({antialias:true,alpha:false});renderer.setSize(innerWidth,innerHeight);renderer.setPixelRatio(Math.min(devicePixelRatio,2));renderer.outputColorSpace=THREE.SRGBColorSpace;document.body.append(renderer.domElement);scene.add(new THREE.HemisphereLight(0x9cffff,0x12343b,2.3));const key=new THREE.PointLight(0x68ffd4,80,16);key.position.set(-3,5,4);scene.add(key);const rim=new THREE.PointLight(0x8c66ff,75,14);rim.position.set(4,1,-3);scene.add(rim);const pip=new THREE.Group();scene.add(pip);
 /* STUDY 08: one implicit field, extracted as one connected surface.
    We are deliberately evaluating silhouette without eyes or embellishments. */
 const skin=new THREE.MeshStandardMaterial({color:0x6654a1,roughness:.88,metalness:0,flatShading:false,side:THREE.FrontSide});
 const lobes=[
-  {x:0,y:1.35,z:-.49,rx:.63,ry:.63,rz:.69},
-  {x:0,y:1.02,z:-.16,rx:.41,ry:.41,rz:.49},
-  {x:0,y:.72,z:.14,rx:.47,ry:.30,rz:.44},
-  {x:0,y:.25,z:.10,rx:.51,ry:.27,rz:.52}
+{x:0,y:1.44,z:-.59,rx:.72,ry:.58,rz:.70},
+{x:0,y:1.11,z:-.36,rx:.38,ry:.35,rz:.42},
+{x:0,y:.78,z:.06,rx:.47,ry:.32,rz:.48},
+{x:0,y:.37,z:.10,rx:.55,ry:.29,rz:.54},
+{x:0,y:.18,z:.10,rx:.39,ry:.18,rz:.39}
 ];
+function segment(a,b){const vx=b.x-a.x,vy=b.y-a.y,vz=b.z-a.z;return {x:a.x,y:a.y,z:a.z,vx,vy,vz,inv:1/(vx*vx+vy*vy+vz*vz),r:a.r,dr:b.r-a.r}}
 const armSegments=[];
 for(let arm=0;arm<8;arm++){
-  const a=arm*Math.PI/4,ux=Math.cos(a),uz=Math.sin(a),side=arm%2?1:-1;
-  let previous=null;
-  for(let j=0;j<=13;j++){
-    const t=j/13;
-    const distance=.33+2.09*t-.08*t*t;
-    const curl=.26*t*t*Math.sin(a*2.1)+side*.27*t*t*t;
-    const x=distance*ux-curl*uz;
-    const z=.10+distance*uz+curl*ux;
-    const y=.08-.21*Math.sin(t*Math.PI)+.44*t*t*Math.sin(a*1.7+.4)+.18*t*t*t;
-    const point={x,y,z,r:.20*Math.pow(1-t,.9)+.012};
-    if(previous)armSegments.push({a:previous,b:point});
-    previous=point;
-  }
-}
+const angle=arm*Math.PI/4,ux=Math.cos(angle),uz=Math.sin(angle);let prior=null;
+for(let j=0;j<=11;j++){
+const t=j/11,d=.33+2.08*t-.06*t*t,c=.14*Math.sin(Math.PI*t)*Math.sin(arm*.9)+.23*t*t*Math.sin(angle*2.2);
+const p={x:d*ux-c*uz,y:.10-.24*Math.sin(Math.PI*t)+.38*t*t*Math.sin(angle*1.45+.65)+.10*t*t*t,z:.10+d*uz+c*ux,r:.205*Math.pow(1-t,.8)+.073};
+if(prior)armSegments.push(segment(prior,p));prior=p;
+}}
+const funnelPoints=[{x:-.32,y:.98,z:-.43,r:.165},{x:-.48,y:.85,z:-.27,r:.155},{x:-.60,y:.72,z:-.11,r:.130},{x:-.67,y:.65,z:.025,r:.113}];
+const funnelSegments=[];for(let i=1;i<funnelPoints.length;i++)funnelSegments.push(segment(funnelPoints[i-1],funnelPoints[i]));
+function capsuleField(x,y,z,segments){let best=1e9;for(const p of segments){const ox=x-p.x,oy=y-p.y,oz=z-p.z,t=Math.max(0,Math.min(1,(ox*p.vx+oy*p.vy+oz*p.vz)*p.inv));const d=Math.hypot(ox-p.vx*t,oy-p.vy*t,oz-p.vz*t)-(p.r+p.dr*t);if(d<best)best=d;}return best}
 function smoothUnion(a,b,k){const h=Math.max(k-Math.abs(a-b),0)/k;return Math.min(a,b)-h*h*k*.25}
 function ellipsoid(x,y,z,e){
   const dx=(x-e.x)/e.rx,dy=(y-e.y)/e.ry,dz=(z-e.z)/e.rz;
   return (Math.hypot(dx,dy,dz)-1)*Math.min(e.rx,e.ry,e.rz);
 }
 function sample(x,y,z){
-  let d=ellipsoid(x,y,z,lobes[0]);
-  for(let i=1;i<lobes.length;i++)d=smoothUnion(d,ellipsoid(x,y,z,lobes[i]),.27);
-  let armDistance=100;
-  for(const segment of armSegments){
-    const a=segment.a,b=segment.b,vx=b.x-a.x,vy=b.y-a.y,vz=b.z-a.z;
-    const length2=vx*vx+vy*vy+vz*vz;
-    const t=Math.max(0,Math.min(1,((x-a.x)*vx+(y-a.y)*vy+(z-a.z)*vz)/length2));
-    const dx=x-a.x-vx*t,dy=y-a.y-vy*t,dz=z-a.z-vz*t;
-    const radius=a.r+(b.r-a.r)*t;
-    const sd=Math.sqrt(dx*dx+dy*dy+dz*dz)-radius;
-    if(sd<armDistance)armDistance=sd;
-  }
-  return smoothUnion(d,armDistance,.24);
+let body=ellipsoid(x,y,z,lobes[0]);
+for(let i=1;i<lobes.length;i++)body=smoothUnion(body,ellipsoid(x,y,z,lobes[i]),.235);
+body=smoothUnion(body,capsuleField(x,y,z,armSegments),.23);
+body=smoothUnion(body,capsuleField(x,y,z,funnelSegments),.12);
+// Recess the siphon's outward-facing opening instead of attaching a visible ring.
+const ox=(x+.701)/.076,oy=(y-.637)/.070,oz=(z-.100)/.092;
+return Math.max(body,-(Math.hypot(ox,oy,oz)-1)*.07);
 }
-const nx=58,ny=48,nz=58;
+const nx=78,ny=60,nz=78;
 const xmin=-2.9,xmax=2.9,ymin=-.85,ymax=2.25,zmin=-2.9,zmax=2.9;
 const dx=(xmax-xmin)/nx,dy=(ymax-ymin)/ny,dz=(zmax-zmin)/nz;
 const SX=nx+1,SY=ny+1,SZ=nz+1;
