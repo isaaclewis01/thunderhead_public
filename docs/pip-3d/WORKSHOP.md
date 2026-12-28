@@ -43,13 +43,36 @@ Measured using `workshop-tools.js` against the committed v0.9 procedural model:
 
 The tools above are proposed parts of the workflow; this repository update does **not** install Blender or any CLI on the Captain's computer.
 
-## Next milestone: Study 10
+## Study 10 planning checklist (historical)
 
 1. Audit the silhouette from all five view presets. Save PNG comparisons.
 2. Fix model topology (non-manifold edges and tiny faces) before rigging. Compare counts against Study 09.
 3. Refine mantle/head proportions and arm curvature using real octopus reference images.
 4. Export OBJ to Blender for a remesh experiment. Keep the source procedural model in Git history.
 5. Reintroduce eyes and suckers only after the base model reads properly.
+
+## Study 11: eight arm poses and interbrachial webbing
+
+Source: `docs/pip-3d/index.html`, commit `707ed577`.
+
+- Replaced straight radial trajectories with eight distinct Catmull-Rom arm centerlines. Each has independently chosen reach, lateral sweep, elevation, distal hook, and tip lift.
+- Blended a thin, scalloped interbrachial membrane into the central SDF crown, joining neighboring arm bases without detached meshes.
+- Kept the previous mantle, eye mounds, and funnel; no new eyes, suckers, facial expression, or materials.
+- Used a small constant isosurface offset (-0.0004 model units) to avoid near-degenerate extraction cases; this is a meshing tolerance adjustment, not a topology repair.
+
+| Approximate geometry metric | Study 10 | Study 11 |
+| --- | ---: | ---: |
+| Triangles | 43,564 | 52,180 |
+| Unique vertices at 4 decimal places | 21,750 | 26,018 (approximate; recheck in viewer) |
+| Boundary edges | 0 | 0 |
+| Non-manifold edges | 55 | 22 |
+| Tiny triangles | 272 | 232 |
+| Zero-area faces | 0 | 0 |
+| Reversed face normals | 0 | 0 |
+
+**Not yet verified:** published mobile appearance, web silhouette from below, all camera presets, or an actual OBJ import into Blender. The audit is coordinate-rounded and cannot certify a rig-ready mesh.
+
+**Next checks after a break:** compare front, top, and underside silhouettes; verify the web does not look like a flat disk; reduce the remaining non-manifold edges; export and inspect the OBJ in Blender.
 
 ## Manual release checks
 
