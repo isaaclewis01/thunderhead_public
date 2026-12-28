@@ -9,7 +9,7 @@ const lobes=[
 {x:0,y:.37,z:.10,rx:.55,ry:.29,rz:.54},
 {x:0,y:.18,z:.10,rx:.39,ry:.18,rz:.39}
 ];
-function segment(a,b){const vx=b.x-a.x,vy=b.y-a.y,vz=b.z-a.z;return {x:a.x,y:a.y,z:a.z,vx,vy,vz,inv:1/(vx*vx+vy*vy+vz*vz),r:a.r,dr:b.r-a.r}}
+function segment(a,b){const vx=b.x-a.x,vy=b.y-a.y,vz=b.z-a.z;const pad=Math.max(a.r,b.r)+.26;return {x:a.x,y:a.y,z:a.z,vx,vy,vz,inv:1/(vx*vx+vy*vy+vz*vz),r:a.r,dr:b.r-a.r,minX:Math.min(a.x,b.x)-pad,maxX:Math.max(a.x,b.x)+pad,minY:Math.min(a.y,b.y)-pad,maxY:Math.max(a.y,b.y)+pad,minZ:Math.min(a.z,b.z)-pad,maxZ:Math.max(a.z,b.z)+pad}}
 const armSegments=[];
 for(let arm=0;arm<8;arm++){
 const angle=arm*Math.PI/4,ux=Math.cos(angle),uz=Math.sin(angle);let prior=null;
@@ -20,11 +20,11 @@ if(prior)armSegments.push(segment(prior,p));prior=p;
 }}
 const funnelPoints=[{x:-.32,y:.98,z:-.43,r:.165},{x:-.48,y:.85,z:-.27,r:.155},{x:-.60,y:.72,z:-.11,r:.130},{x:-.67,y:.65,z:.025,r:.113}];
 const funnelSegments=[];for(let i=1;i<funnelPoints.length;i++)funnelSegments.push(segment(funnelPoints[i-1],funnelPoints[i]));
-function capsuleField(x,y,z,segments){let best=1e9;for(const p of segments){const ox=x-p.x,oy=y-p.y,oz=z-p.z,t=Math.max(0,Math.min(1,(ox*p.vx+oy*p.vy+oz*p.vz)*p.inv));const d=Math.hypot(ox-p.vx*t,oy-p.vy*t,oz-p.vz*t)-(p.r+p.dr*t);if(d<best)best=d;}return best}
+function capsuleField(x,y,z,segments){let best=1e9;for(const p of segments){if(x<p.minX||x>p.maxX||y<p.minY||y>p.maxY||z<p.minZ||z>p.maxZ)continue;const ox=x-p.x,oy=y-p.y,oz=z-p.z,t=Math.max(0,Math.min(1,(ox*p.vx+oy*p.vy+oz*p.vz)*p.inv));const d=Math.sqrt((ox-p.vx*t)**2+(oy-p.vy*t)**2+(oz-p.vz*t)**2)-(p.r+p.dr*t);if(d<best)best=d;}return best}
 function smoothUnion(a,b,k){const h=Math.max(k-Math.abs(a-b),0)/k;return Math.min(a,b)-h*h*k*.25}
 function ellipsoid(x,y,z,e){
   const dx=(x-e.x)/e.rx,dy=(y-e.y)/e.ry,dz=(z-e.z)/e.rz;
-  return (Math.hypot(dx,dy,dz)-1)*Math.min(e.rx,e.ry,e.rz);
+  return (Math.sqrt(dx*dx+dy*dy+dz*dz)-1)*Math.min(e.rx,e.ry,e.rz);
 }
 function sample(x,y,z){
 let body=ellipsoid(x,y,z,lobes[0]);
@@ -33,7 +33,7 @@ body=smoothUnion(body,capsuleField(x,y,z,armSegments),.23);
 body=smoothUnion(body,capsuleField(x,y,z,funnelSegments),.12);
 // Recess the siphon's outward-facing opening instead of attaching a visible ring.
 const ox=(x+.701)/.076,oy=(y-.637)/.070,oz=(z-.100)/.092;
-return Math.max(body,-(Math.hypot(ox,oy,oz)-1)*.07);
+return Math.max(body,-(Math.sqrt(ox*ox+oy*oy+oz*oz)-1)*.07);
 }
 const nx=78,ny=60,nz=78;
 const xmin=-2.9,xmax=2.9,ymin=-.85,ymax=2.25,zmin=-2.9,zmax=2.9;
@@ -49,7 +49,7 @@ for(let i=0;i<SX;i++)for(let j=0;j<SY;j++)for(let k=0;k<SZ;k++){
   const py=values[id(i,Math.min(j+1,ny),k)],my=values[id(i,Math.max(j-1,0),k)];
   const pz=values[id(i,j,Math.min(k+1,nz))],mz=values[id(i,j,Math.max(k-1,0))];
   const gx=(px-mx)/(i===0||i===nx?dx:2*dx),gy=(py-my)/(j===0||j===ny?dy:2*dy),gz=(pz-mz)/(k===0||k===nz?dz:2*dz);
-  const len=Math.hypot(gx,gy,gz)||1,q=id(i,j,k)*3;
+  const len=Math.sqrt(gx*gx+gy*gy+gz*gz)||1,q=id(i,j,k)*3;
   grads[q]=gx/len;grads[q+1]=gy/len;grads[q+2]=gz/len;
 }
 const cubeCorners=[[0,0,0],[1,0,0],[1,1,0],[0,1,0],[0,0,1],[1,0,1],[1,1,1],[0,1,1]];
@@ -58,7 +58,7 @@ const vertices=[],normals=[];
 function crossing(a,b){
   const t=Math.max(0,Math.min(1,a.v/(a.v-b.v)));
   let nx=a.n[0]+(b.n[0]-a.n[0])*t,ny=a.n[1]+(b.n[1]-a.n[1])*t,nz=a.n[2]+(b.n[2]-a.n[2])*t;
-  const length=Math.hypot(nx,ny,nz)||1;
+  const length=Math.sqrt(nx*nx+ny*ny+nz*nz)||1;
   return {p:[a.p[0]+(b.p[0]-a.p[0])*t,a.p[1]+(b.p[1]-a.p[1])*t,a.p[2]+(b.p[2]-a.p[2])*t],n:[nx/length,ny/length,nz/length]};
 }
 function triangle(a,b,c){
