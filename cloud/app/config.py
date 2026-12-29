@@ -22,7 +22,7 @@ class Settings(BaseSettings):
                 raise ValueError("Production requires a PostgreSQL SQLAlchemy connection URL")
             if not (self.oidc_issuer.startswith("https://") and self.oidc_jwks_url.startswith("https://")):
                 raise ValueError("Production OIDC issuer and JWKS URL must use HTTPS")
-        if "*" in self.allowed_origins.split(","):
+        if "*" in [origin.strip() for origin in self.allowed_origins.split(",")]:
             raise ValueError("Wildcard CORS origins are not allowed")
         return self
 
