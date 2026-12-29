@@ -1,4 +1,28 @@
-# Architecture (Conceptual)
+# Architecture
+
+## Current product direction: cloud-first, invitation-only
+
+Thunderhead's original terminal experiment remains local-first. The evolving workspace platform is **cloud-first** and **invitation-only**. The initial backend foundation is implemented under [cloud/](../cloud/README.md), not deployed. The authenticated web interface, separate character consoles, conversation histories, AI model gateway, and shared canon remain subsequent milestones.
+
+```text
+Phone / desktop web interface          [planned]
+            |
+   HTTPS + trusted OIDC issuer         [provider not selected]
+            |
+     FastAPI cloud backend             [foundation implemented]
+     | identity verification
+     | membership authorization
+     | invitation & revocation
+     | audit metadata
+            |
+      PostgreSQL schema                [baseline migration implemented]
+            |
+     Managed cloud database            [not provisioned]
+```
+
+**Authorization:** Membership is checked by the API, not assumed from the UI. Each member's future conversation history should be private by default. Workspace-shared knowledge is a separate explicit permission domain. Historically inspired characters (such as Newton) are model personas, not the actual historical individuals.
+
+## Historical conceptual model (local-first prototype)
 
 Thunderhead is planned as a modular, local-first AI companion. This document describes a **target design**, not existing public code.
 
