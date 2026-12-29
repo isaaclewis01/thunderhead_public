@@ -1,0 +1,10 @@
+{
+  "name": "pip-grotto-001",
+  "private": true,
+  "type": "module",
+  "description": "Static, offline-friendly pixel-art home for Pip",
+  "scripts": {
+    "test": "node --test tests/*.test.js",
+    "check": "node --check logic.js && node --check main.js"
+  }
+}
