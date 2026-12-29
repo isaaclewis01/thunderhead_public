@@ -1,8 +1,8 @@
 # Thunderhead
 
-**An open-source exploration of human-AI collaboration.**
+**An open-source exploration of human-AI collaboration, evolving into a cloud-first invitation-only workspace.**
 
-Thunderhead is an experimental AI companion project focused on transparent communication, user agency, responsible memory, and modular local-first architecture.
+Thunderhead is an experimental AI companion project focused on transparent communication, user agency, responsible memory, and modular architecture with optional local compute.
 
 > Hope. Peace. Forward.
 
@@ -18,7 +18,7 @@ No claim to perfection. Just an invitation to explore what is possible.
 
 ## Status
 
-**Early experimental prototype.** This repository contains a Python terminal companion for Ollama, basic tests, a static documentation website, and read-only C++20 Octopod file-checking helpers. The prototype has not been verified here against a running Ollama instance. It is separate from any private Thunderhead instance. See [RUNNING.md](RUNNING.md) for setup and testing.
+**Early experimental prototype.** The cloud-first invitation-only backend foundation is now in [cloud/](cloud/README.md), with verified OIDC identity, workspace membership, invitation lifecycle, migration, and tests. **It is not deployed, and it has no web console or AI connection yet.** This repository also contains a Python terminal companion for Ollama, basic tests, a static documentation website, and read-only C++20 Octopod file-checking helpers. The prototype has not been verified here against a running Ollama instance. It is separate from any private Thunderhead instance. See [RUNNING.md](RUNNING.md) for setup and testing.
 
 ## Principles
 
@@ -31,9 +31,9 @@ See [Thunderhead's foundations](FOUNDATIONS.md) for the Pyramid of Isaac and its
 - **Safety by design:** Avoid coercion, manipulation, and unsupported claims of authority.
 - **Modularity:** Favor components that can be tested and replaced independently.
 
-## Planned architecture
+## Architecture and releases
 
-See [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md) for a conceptual architecture and [ROADMAP.md](ROADMAP.md) for milestones.
+See [cloud/README.md](cloud/README.md) for the current cloud backend, [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md) for the conceptual architecture, and [ROADMAP.md](ROADMAP.md) for milestones.
 
 ## Explore the project
 
