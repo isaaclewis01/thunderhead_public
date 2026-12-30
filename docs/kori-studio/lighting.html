@@ -21,6 +21,21 @@
       <h1>Compose with <em>light.</em></h1>
       <p>Novafire owns the decks. Echo owns the atmosphere. Paint the underwater dance floor with four carefully designed lighting cues.</p>
     </div>
+    <section class="director-screen" id="director-screen" aria-labelledby="director-title">
+      <div class="monitor-top"><div><p class="eyebrow">ECHO / DIRECTOR MONITOR</p><h2 id="director-title">Lighting control</h2></div><span id="screen-mode" class="screen-mode">MANUAL</span></div>
+      <div class="monitor-dashboard">
+        <div class="screen-metric"><span>ACTIVE SCENE</span><strong id="monitor-current">The Toll</strong><small id="monitor-mood">Emerald Surge</small></div>
+        <div class="screen-metric"><span>NEXT IN QUEUE</span><strong id="monitor-next">Tidal Dream</strong><small>Echo's four-cue rotation</small></div>
+        <div class="screen-metric"><span>COUNTDOWN</span><strong id="monitor-clock">READY</strong><small id="monitor-transport">Manual cue control</small></div>
+      </div>
+      <div class="cue-progress" role="progressbar" aria-label="Time until the next scene" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"><span id="monitor-progress"></span></div>
+      <div class="monitor-settings">
+        <label class="setting"><span>Master brightness <output id="brightness-value" for="master-brightness">85%</output></span><input id="master-brightness" type="range" min="10" max="100" step="5" value="85"></label>
+        <label class="setting"><span>Transition</span><select id="transition-speed"><option value="300">Quick · 0.3s</option><option value="900" selected>Flow · 0.9s</option><option value="1800">Cinematic · 1.8s</option></select></label>
+        <button id="blackout-toggle" class="blackout-button" type="button" aria-pressed="false">Blackout stage</button>
+      </div>
+      <p class="screen-note">DISPLAY MODE: browser simulation only. No connection to Novafire's audio, DMX fixtures, or external lighting hardware.</p>
+    </section>
     <section class="console" aria-labelledby="visual-title">
       <div class="section-head"><h2 id="visual-title">The underwater stage</h2><span>LIVE VISUAL PREVIEW</span></div>
       <div class="stage" id="echo-stage" data-cue="toll" role="img" aria-label="Stylized underwater rave stage. Lasers sweep over a glowing portal, DJ booth, two dancers, and Echo's lighting console. Colors change when a cue is selected.">
