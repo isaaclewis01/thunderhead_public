@@ -32,6 +32,10 @@ Open [Echo's Lighting Console](./lighting.html) from the studio home or directly
 
 This is a **fictional lighting design simulation**, not a DMX controller, beat detector, audio player, or real-time lighting bridge. It does not access the microphone, upload listening data, or strobe rapidly.
 
+## Director Monitor 001
+
+Echo's Lighting Console also includes a dedicated director monitor showing the current cue, the next scene, and an opt-in countdown/progress bar. Controls expose master brightness, transition speed, and an instant blackout/restore action. These features operate only on CSS visuals in the browser and never control real fixtures or microphone input.
+
 ## Data boundaries
 
 This static page has no cookies, trackers, accounts, remote APIs, model inference, or uploads. Only opening a Spotify link navigates off-site. User ratings and notes are **never committed to GitHub** or uploaded to Thunderhead. Local browser storage is per browser/device and can be lost when it is cleared. Exported files remain under the user's control.
