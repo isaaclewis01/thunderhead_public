@@ -1,0 +1,109 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#090d17">
+  <meta name="description" content="Kori's Studio: a composition-first music discovery laboratory in Project Cosmos.">
+  <title>Kori's Studio | Project Cosmos</title>
+  <link rel="stylesheet" href="./studio.css">
+  <script type="module" src="./studio.mjs"></script>
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to studio</a>
+  <header class="topbar">
+    <a class="wordmark" href="../" aria-label="Back to Thunderhead">◈ <span>THUNDERHEAD</span></a>
+    <nav aria-label="Studio navigation">
+      <a href="#booth">The booth</a>
+      <a href="#discovery">Discover</a>
+      <a href="#journal">Journal</a>
+    </nav>
+    <span class="edition">COSMOS / LAB 001</span>
+  </header>
+  <main id="main">
+    <section class="hero" aria-labelledby="hero-title">
+      <div class="hero-copy">
+        <p class="eyebrow"><span class="live-dot" aria-hidden="true"></span> KORIAND'R / MUSIC SUPERVISOR</p>
+        <h1 id="hero-title">Feel the <em>structure.</em><br>Follow the <em>sound.</em></h1>
+        <p class="lede">A composition-first listening laboratory. We study motifs, tension, musical evolution, texture, and emotional payoff, then learn from your judgment.</p>
+        <div class="hero-actions">
+          <a class="primary-action" href="#booth">Enter listening booth <span aria-hidden="true">↗</span></a>
+          <a class="quiet-action" href="#discovery">Explore next picks ↓</a>
+        </div>
+      </div>
+      <div class="orbit-card" aria-label="Decorative studio signal graphic">
+        <div class="orbit orbit-one"></div><div class="orbit orbit-two"></div>
+        <div class="orbit-center"><span class="small">SIGNAL</span><strong>001</strong><span class="tiny">COMPOSITION FIRST</span></div>
+        <span class="orbit-caption">THE DEATH RATTLE / A CREATIVE REFERENCE</span>
+      </div>
+    </section>
+
+    <section class="overview" aria-label="Studio overview">
+      <article><span class="metric" id="assessed-count">0</span><span class="metric-label">Tracks assessed</span></article>
+      <article><span class="metric" id="signal-count">0</span><span class="metric-label">Signals identified</span></article>
+      <article><span class="metric accent">01</span><span class="metric-label">Starting reference</span></article>
+      <p class="overview-note"><strong>Starting point:</strong> T78 &amp; Space 92, <cite>Ground Zero</cite>. Liked in our first studio session. No numeric score has been assumed.</p>
+    </section>
+
+    <div class="studio-grid">
+      <section class="panel booth" id="booth" aria-labelledby="booth-title">
+        <div class="panel-heading"><div><p class="eyebrow">A / LISTENING DESK</p><h2 id="booth-title">Inside the track</h2></div><span class="panel-serial">01—03</span></div>
+        <div class="playing-card">
+          <div class="disc" aria-hidden="true"><span class="disc-inner">K</span></div>
+          <div class="playing-details">
+            <p class="eyebrow soft">UNDER STUDY</p>
+            <h3 id="current-title">Ground Zero</h3>
+            <p id="current-artist" class="dim">T78 &amp; Space 92</p>
+            <a id="spotify-link" class="spotify-link" target="_blank" rel="noopener noreferrer" href="https://open.spotify.com/search/T78%20Space%2092%20Ground%20Zero">Find on Spotify ↗</a>
+          </div>
+        </div>
+        <div class="prompt-card"><span class="micro-label">KORI'S LISTENING QUESTION</span><p id="listening-prompt">What makes this composition feel urgent, beyond its percussion?</p></div>
+        <form id="assessment-form">
+          <fieldset class="rating-fieldset">
+            <legend>How strongly did the <em>composition</em> connect?</legend>
+            <div class="ratings">
+              <label><input type="radio" name="rating" value="1"><span>1</span></label>
+              <label><input type="radio" name="rating" value="2"><span>2</span></label>
+              <label><input type="radio" name="rating" value="3"><span>3</span></label>
+              <label><input type="radio" name="rating" value="4"><span>4</span></label>
+              <label><input type="radio" name="rating" value="5"><span>5</span></label>
+            </div>
+            <p class="hint">1 = not for me · 3 = interesting · 5 = extraordinary</p>
+          </fieldset>
+          <fieldset class="signal-fieldset">
+            <legend>What caught your ear?</legend>
+            <div id="signals" class="signal-grid"></div>
+            <p class="hint">Mark only what you actually noticed. Tags below are your observations, not automated audio analysis.</p>
+          </fieldset>
+          <label class="note-label" for="track-note">Your composition notes <span class="dim">(optional)</span></label>
+          <textarea id="track-note" maxlength="1200" rows="3" placeholder="Where did the musical idea change? What made it memorable?"></textarea>
+          <div class="form-actions"><button type="submit" class="button-primary">Save assessment</button><span id="feedback-status" class="feedback-status" role="status" aria-live="polite"></span></div>
+        </form>
+      </section>
+
+      <aside class="panel track-rack" aria-labelledby="rack-title">
+        <div class="panel-heading"><div><p class="eyebrow">B / SELECT A TRACK</p><h2 id="rack-title">Reference shelf</h2></div></div>
+        <p class="muted small-copy">Hand-curated starting candidates. Choose a title to bring it into the booth.</p>
+        <div id="track-list" class="track-list" aria-label="Available tracks"></div>
+      </aside>
+    </div>
+
+    <section class="panel discovery" id="discovery" aria-labelledby="discovery-title">
+      <div class="panel-heading"><div><p class="eyebrow">C / NEXT FREQUENCY</p><h2 id="discovery-title">Three ideas worth testing</h2></div><span class="panel-serial">CURATED + EXPLAINABLE</span></div>
+      <p class="muted">A small transparent ranking based on the <cite>Ground Zero</cite> starting reference and your saved ratings. Track tags are editorial hypotheses to test, not verified audio measurements.</p>
+      <div id="recommendations" class="recommendation-grid" aria-live="polite"></div>
+    </section>
+
+    <section class="panel journal" id="journal" aria-labelledby="journal-title">
+      <div class="panel-heading"><div><p class="eyebrow">D / PERSONAL LAB NOTES</p><h2 id="journal-title">Session journal</h2></div></div>
+      <div class="journal-toolbar"><p class="muted small-copy">Assessments are stored on this device only. They are never sent to GitHub or Thunderhead.</p><div class="journal-actions"><button id="export-button" type="button" class="button-quiet">Export JSON</button><button id="clear-button" type="button" class="button-danger">Clear journal</button></div></div>
+      <div id="journal-items" class="journal-items"></div>
+    </section>
+
+    <footer class="site-footer">
+      <p><strong>KORI'S STUDIO / MILESTONE 001</strong><br>A research instrument, not an AI DJ or music player. Spotify links open searches; there is no account connection, real-time track recognition, waveform analysis, or cloud sync.</p>
+      <p class="footer-ethos">HOPE · PEACE · FORWARD <span aria-hidden="true">💜</span></p>
+    </footer>
+  </main>
+</body>
+</html>
