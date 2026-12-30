@@ -1,0 +1,24 @@
+name: Kori Studio static checks
+on:
+  push:
+    paths:
+      - "docs/kori-studio/**"
+      - ".github/workflows/kori-studio.yml"
+  pull_request:
+    paths:
+      - "docs/kori-studio/**"
+      - ".github/workflows/kori-studio.yml"
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "20"
+      - run: node --check docs/kori-studio/model.mjs
+      - run: node --check docs/kori-studio/studio.mjs
+      - run: node --test docs/kori-studio/model.test.mjs
+      - run: node --check docs/kori-studio/lighting.mjs
+      - run: node --check docs/kori-studio/lighting-cues.mjs
+      - run: node --test docs/kori-studio/lighting.test.mjs

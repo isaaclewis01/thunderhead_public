@@ -1,0 +1,77 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#080d18">
+  <meta name="description" content="Echo's visual lighting console inside Kori's Studio: four interactive underwater rave lighting cues.">
+  <title>Echo's Lighting Console | Kori's Studio</title>
+  <link rel="stylesheet" href="./lighting.css">
+  <script type="module" src="./lighting.mjs"></script>
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to lighting controls</a>
+  <header class="topbar">
+    <a href="./" class="back">◈ KORI'S STUDIO</a>
+    <span class="top-meta">PROJECT COSMOS / LIGHTING LAB 001</span>
+  </header>
+  <main id="main">
+    <div class="intro">
+      <p class="eyebrow"><span class="online-dot" aria-hidden="true"></span> ECHO / LIGHTING DIRECTOR</p>
+      <h1>Compose with <em>light.</em></h1>
+      <p>Novafire owns the decks. Echo owns the atmosphere. Paint the underwater dance floor with four carefully designed lighting cues.</p>
+    </div>
+    <section class="director-screen" id="director-screen" aria-labelledby="director-title">
+      <div class="monitor-top"><div><p class="eyebrow">ECHO / DIRECTOR MONITOR</p><h2 id="director-title">Lighting control</h2></div><span id="screen-mode" class="screen-mode">MANUAL</span></div>
+      <div class="monitor-dashboard">
+        <div class="screen-metric"><span>ACTIVE SCENE</span><strong id="monitor-current">The Toll</strong><small id="monitor-mood">Emerald Surge</small></div>
+        <div class="screen-metric"><span>NEXT IN QUEUE</span><strong id="monitor-next">Tidal Dream</strong><small>Echo's four-cue rotation</small></div>
+        <div class="screen-metric"><span>COUNTDOWN</span><strong id="monitor-clock">READY</strong><small id="monitor-transport">Manual cue control</small></div>
+      </div>
+      <div class="cue-progress" role="progressbar" aria-label="Time until the next scene" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"><span id="monitor-progress"></span></div>
+      <div class="monitor-settings">
+        <label class="setting"><span>Master brightness <output id="brightness-value" for="master-brightness">85%</output></span><input id="master-brightness" type="range" min="10" max="100" step="5" value="85"></label>
+        <label class="setting"><span>Transition</span><select id="transition-speed"><option value="300">Quick · 0.3s</option><option value="900" selected>Flow · 0.9s</option><option value="1800">Cinematic · 1.8s</option></select></label>
+        <button id="blackout-toggle" class="blackout-button" type="button" aria-pressed="false">Blackout stage</button>
+      </div>
+      <p class="screen-note">DISPLAY MODE: browser simulation only. No connection to Novafire's audio, DMX fixtures, or external lighting hardware.</p>
+    </section>
+    <section class="console" aria-labelledby="visual-title">
+      <div class="section-head"><h2 id="visual-title">The underwater stage</h2><span>LIVE VISUAL PREVIEW</span></div>
+      <div class="stage" id="echo-stage" data-cue="toll" role="img" aria-label="Stylized underwater rave stage. Lasers sweep over a glowing portal, DJ booth, two dancers, and Echo's lighting console. Colors change when a cue is selected.">
+        <div class="depth"></div>
+        <div class="seafloor"></div>
+        <div class="portal"><div class="portal-inner"></div><div class="portal-core"></div></div>
+        <div class="beam beam-1"></div><div class="beam beam-2"></div><div class="beam beam-3"></div><div class="beam beam-4"></div><div class="beam beam-5"></div><div class="beam beam-6"></div>
+        <div class="bubble bubble-1"></div><div class="bubble bubble-2"></div><div class="bubble bubble-3"></div><div class="bubble bubble-4"></div>
+        <div class="platform"></div>
+        <div class="booth"><span>DJ NOVAFIRE</span><div class="turntables"><i></i><b>≋≋≋≋</b><i></i></div></div>
+        <div class="dancer dancer-green"><span class="head"></span><span class="body"></span></div>
+        <div class="dancer dancer-purple"><span class="head"></span><span class="body"></span></div>
+        <div class="crowd" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+        <div class="echo-station" aria-hidden="true"><div class="echo-title">🐢 ECHO</div><small>LIGHT DIRECTOR</small><div class="faders"><i></i><i></i><i></i><i></i><i></i><i></i></div></div>
+        <div class="stage-caption"><span class="live-light"></span><span>VISUAL SIMULATION</span><span>NO AUDIO / NO REAL LIGHTS</span></div>
+      </div>
+      <div class="cue-readout">
+        <div><p class="micro">ACTIVE CUE</p><h3 id="cue-name">The Toll</h3><p id="cue-mood" class="accent">Emerald Surge</p></div>
+        <p id="cue-description">Emerald beams meet violet haze. Slow, deliberate pressure before the drop.</p>
+      </div>
+    </section>
+    <section class="controls" aria-labelledby="controls-title">
+      <div class="section-head"><h2 id="controls-title">Echo's cue bank</h2><span>MANUAL CONTROL</span></div>
+      <div class="cue-grid" role="group" aria-label="Choose a lighting cue">
+        <button type="button" data-cue-button="toll" aria-pressed="true"><span class="cue-index">01 / EMERALD</span><strong>The Toll</strong><small>Emerald Surge</small></button>
+        <button type="button" data-cue-button="dream" aria-pressed="false"><span class="cue-index">02 / CYAN</span><strong>Tidal Dream</strong><small>Ocean Light</small></button>
+        <button type="button" data-cue-button="reaper" aria-pressed="false"><span class="cue-index">03 / CRIMSON</span><strong>Wrath</strong><small>Crimson Ascent</small></button>
+        <button type="button" data-cue-button="drop" aria-pressed="false"><span class="cue-index">04 / WHITE</span><strong>The Drop</strong><small>Whiteout Finale</small></button>
+      </div>
+      <div class="transport">
+        <button id="auto-cues" type="button" aria-pressed="false">Play sequence</button>
+        <p id="light-status" role="status" aria-live="polite">Echo selected The Toll / Emerald Surge.</p>
+      </div>
+      <p class="disclaimer">This is a browser-based visual sketch. The cue sequence advances every 7 seconds when started, without monitoring microphone, audio, BPM, biometric signals, or physical lighting hardware. There is no rapid strobe effect. Animations respect reduced-motion settings.</p>
+    </section>
+    <footer><a href="./">← Back to Kori's listening studio</a><span>DESIGNED FOR PROJECT COSMOS / ECHO × NOVAFIRE</span></footer>
+  </main>
+</body>
+</html>
